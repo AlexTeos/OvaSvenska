@@ -1,0 +1,401 @@
+from datetime import datetime, timedelta
+from flask import request, jsonify, render_template, send_from_directory
+
+
+def register_routes(app, db):
+    """Register all routes with the Flask app"""
+    # Import models from main (to avoid circular import)
+    from main import User, Word, UserWordProgress, INTERVALS
+
+
+    @app.route("/")
+    def web():
+        return render_template('index.html')
+
+
+    @app.route('/<page_name>')
+    def serve_page(page_name):
+        # Don't process files with extensions (like .xml, .json, .txt)
+        if '.' in page_name and not page_name.endswith('.html'):
+            from flask import abort
+            abort(404)
+        if not page_name.endswith('.html'):
+            page_name = page_name + '.html'
+        try:
+            return render_template(page_name)
+        except Exception:
+            from flask import abort
+            abort(404)
+
+
+    @app.route('/data/<path:filename>')
+    def data_file(filename):
+        import os
+        data_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'data')
+        return send_from_directory(data_dir, filename)
+
+
+    @app.route('/favicon.ico')
+    def favicon():
+        return ('', 204)
+
+
+    # ============= API: USER =============
+
+    @app.route('/api/user', methods=['POST'])
+    def create_or_get_user():
+        """Create a new user or get existing by Telegram ID"""
+        data = request.get_json()
+        telegram_id = data.get('id')
+        username = data.get('username')
+        first_name = data.get('first_name')
+        last_name = data.get('last_name')
+
+        if not telegram_id:
+            return jsonify({'error': 'Telegram ID required'}), 400
+
+        print(f"[DEBUG] Looking for user with telegram_id={telegram_id}")
+        user = db.session.get(User, telegram_id)
+        print(f"[DEBUG] Found user: {user}")
+
+        if not user:
+            print(f"[DEBUG] Creating new user...")
+            # Create new user
+            user = User(
+                id=telegram_id,
+                username=username,
+                first_name=first_name,
+                last_name=last_name
+            )
+            db.session.add(user)
+            db.session.commit()
+            print(f"[DEBUG] User created and committed: {user}")
+
+        # Set default mode if not set
+        if not user.flashcard_mode:
+            user.flashcard_mode = 'word_first'
+            db.session.commit()
+
+        return jsonify({
+            'id': user.id,
+            'username': user.username,
+            'first_name': user.first_name,
+            'last_name': user.last_name,
+            'flashcard_mode': user.flashcard_mode or 'word_first'
+        }), 200
+
+
+    # ============= API: CARDS =============
+
+    @app.route('/api/cards/next', methods=['GET'])
+    def get_next_card():
+        """Get the next card for review based on word order and readiness"""
+        user_id = request.args.get('user_id')
+        exclude_word_id = request.args.get('exclude', type=int)
+        exclude_word_ids_str = request.args.get('exclude', type=str)  # Can be comma-separated list
+
+        if not user_id:
+            return jsonify({'error': 'user_id required'}), 400
+
+        # Get user to verify exists
+        user = db.session.get(User, user_id)
+        if not user:
+            return jsonify({'error': 'User not found'}), 404
+
+        now = datetime.now()
+
+        # First, try to find a word with existing progress that's ready for review
+        query = db.session.query(UserWordProgress, Word)\
+            .join(Word, UserWordProgress.word_id == Word.id)\
+            .filter(UserWordProgress.user_id == user_id)\
+            .filter(UserWordProgress.next_review_at <= now)\
+            .filter(UserWordProgress.is_deleted == False)
+
+        # Handle single exclude (integer) or multiple excludes (comma-separated string)
+        exclude_ids = []
+        if exclude_word_id and not isinstance(exclude_word_id, str):
+            exclude_ids = [exclude_word_id]
+        elif exclude_word_ids_str and ',' in exclude_word_ids_str:
+            exclude_ids = [int(x) for x in exclude_word_ids_str.split(',') if x.strip()]
+        elif exclude_word_id:
+            exclude_ids = [exclude_word_id]
+
+        # Exclude words if specified
+        if exclude_ids:
+            query = query.filter(Word.id.notin_(exclude_ids))
+
+        # Get the card that has been ready the longest
+        progress = query.order_by(UserWordProgress.next_review_at.asc()).first()
+
+        if progress:
+            progress_obj, word = progress
+            return jsonify({
+                'word_id': word.id,
+                'word': word.word,
+                'translation': word.translation,
+                'details': word.details,
+                'word_type': word.word_type,
+                'example_swedish': word.example_swedish,
+                'example_english': word.example_english,
+                'level': progress_obj.level
+            })
+
+        # If no ready cards found, get the first word that has NO progress yet (new word)
+        # Also exclude words that have been deleted (is_deleted=True)
+        new_word_query = db.session.query(Word)\
+            .outerjoin(UserWordProgress,
+                (UserWordProgress.word_id == Word.id) &
+                (UserWordProgress.user_id == user_id))\
+            .filter(UserWordProgress.id.is_(None))\
+            .filter(Word.id.notin_(
+                db.session.query(UserWordProgress.word_id).filter_by(user_id=user_id).filter(UserWordProgress.is_deleted == True)
+            ))
+
+        if exclude_ids:
+            new_word_query = new_word_query.filter(Word.id.notin_(exclude_ids))
+
+        new_word = new_word_query.order_by(Word.id).first()
+
+        if new_word:
+            # Return the word without creating progress yet
+            # Progress will be created when user answers (correct/incorrect)
+            return jsonify({
+                'word_id': new_word.id,
+                'word': new_word.word,
+                'translation': new_word.translation,
+                'details': new_word.details,
+                'word_type': new_word.word_type,
+                'example_swedish': new_word.example_swedish,
+                'example_english': new_word.example_english,
+                'level': None  # No progress yet
+            })
+
+        # No cards ready
+        return jsonify({'error': 'No cards ready for review'}), 404
+
+
+    @app.route('/api/cards/<int:word_id>/review', methods=['POST'])
+    def review_card(word_id):
+        """Submit a review (correct/incorrect) and update progress"""
+        data = request.get_json()
+        user_id = data.get('user_id')
+        correct = data.get('correct')  # boolean
+
+        if not user_id or correct is None:
+            return jsonify({'error': 'user_id and correct required'}), 400
+
+        # Get user and progress
+        user = db.session.get(User, user_id)
+        if not user:
+            return jsonify({'error': 'User not found'}), 404
+
+        progress = db.session.query(UserWordProgress).filter_by(
+            user_id=user_id,
+            word_id=word_id
+        ).first()
+
+        # Create progress if it doesn't exist (first time answering this word)
+        if not progress:
+            progress = UserWordProgress(
+                user_id=user_id,
+                word_id=word_id,
+                level=0,
+                next_review_at=datetime.now()
+            )
+            db.session.add(progress)
+
+        # Update level based on correctness
+        if correct:
+            progress.level = min(progress.level + 1, 4)  # max level is 4
+        else:
+            progress.level = 0  # reset to 0
+
+        # Calculate next review time using current timestamp
+        now = datetime.now()
+        interval = INTERVALS.get(progress.level, timedelta(hours=1))
+        progress.last_review_at = now
+        progress.next_review_at = now + interval
+
+        db.session.commit()
+
+        return jsonify({
+            'word_id': word_id,
+            'level': progress.level,
+            'next_review_at': progress.next_review_at.isoformat()
+        })
+
+
+    @app.route('/api/cards/<int:word_id>/delete', methods=['POST'])
+    def delete_card(word_id):
+        """Delete/skip a card by marking it as deleted"""
+        data = request.get_json()
+        user_id = data.get('user_id')
+
+        if not user_id:
+            return jsonify({'error': 'user_id required'}), 400
+
+        # Get user and progress
+        user = db.session.get(User, user_id)
+        if not user:
+            return jsonify({'error': 'User not found'}), 404
+
+        progress = db.session.query(UserWordProgress).filter_by(
+            user_id=user_id,
+            word_id=word_id
+        ).first()
+
+        # Create progress if it doesn't exist
+        if not progress:
+            progress = UserWordProgress(
+                user_id=user_id,
+                word_id=word_id,
+                level=0,
+                next_review_at=datetime.now(),
+                is_deleted=True
+            )
+            db.session.add(progress)
+        else:
+            # Mark as deleted
+            progress.is_deleted = True
+            progress.last_review_at = datetime.now()
+
+        db.session.commit()
+
+        return jsonify({
+            'word_id': word_id,
+            'is_deleted': True
+        }), 200
+
+
+    # ============= API: SETTINGS =============
+
+    @app.route('/api/settings/flashcard-mode', methods=['POST'])
+    def set_flashcard_mode():
+        """Set flashcard display mode"""
+        data = request.get_json()
+        user_id = data.get('user_id')
+        mode = data.get('mode')  # 'translation_first' or 'word_first'
+
+        if not user_id or not mode:
+            return jsonify({'error': 'user_id and mode required'}), 400
+
+        if mode not in ['translation_first', 'word_first']:
+            return jsonify({'error': 'Invalid mode. Must be translation_first or word_first'}), 400
+
+        user = db.session.get(User, user_id)
+        if not user:
+            return jsonify({'error': 'User not found'}), 404
+
+        user.flashcard_mode = mode
+        db.session.commit()
+
+        return jsonify({'mode': user.flashcard_mode}), 200
+
+
+    @app.route('/api/settings/reset-progress', methods=['POST'])
+    def reset_progress():
+        """Reset all progress for a user"""
+        data = request.get_json()
+        user_id = data.get('user_id')
+        confirm = data.get('confirm')
+
+        if not user_id:
+            return jsonify({'error': 'user_id required'}), 400
+
+        if not confirm:
+            return jsonify({'error': 'confirmation required'}), 400
+
+        # Delete all progress for this user
+        db.session.query(UserWordProgress).filter_by(user_id=user_id).delete()
+        db.session.commit()
+
+        return jsonify({'message': 'Progress reset successfully'}), 200
+
+
+    # ============= API: STATS =============
+
+    @app.route('/api/stats', methods=['GET'])
+    def get_stats():
+        """Get user statistics"""
+        user_id = request.args.get('user_id')
+
+        if not user_id:
+            return jsonify({'error': 'user_id required'}), 400
+
+        # Get user to verify exists
+        user = db.session.get(User, user_id)
+        if not user:
+            return jsonify({'error': 'User not found'}), 404
+
+        # Total words in database
+        total_words = db.session.query(Word).count()
+
+        # User's progress
+        user_progress = db.session.query(UserWordProgress).filter_by(user_id=user_id).all()
+
+        # Count mastered words (level 4, not deleted)
+        mastered_count = sum(1 for p in user_progress if p.level == 4 and not p.is_deleted)
+
+        # Count words ready for review (not deleted)
+        now = datetime.now()
+        ready_for_review = db.session.query(UserWordProgress)\
+            .filter_by(user_id=user_id)\
+            .filter(UserWordProgress.next_review_at <= now)\
+            .filter(UserWordProgress.is_deleted == False)\
+            .count()
+
+        # Words remaining (not mastered, excluding deleted)
+        words_remaining = total_words - mastered_count
+
+        # Count unique words reviewed today (with last_review_at = today, not deleted)
+        today_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+        reviewed_today = db.session.query(UserWordProgress)\
+            .filter_by(user_id=user_id)\
+            .filter(UserWordProgress.last_review_at >= today_start)\
+            .filter(UserWordProgress.is_deleted == False)\
+            .distinct(UserWordProgress.word_id)\
+            .count()
+
+        return jsonify({
+            'reviewed_today': reviewed_today,
+            'words_remaining': words_remaining,
+            'words_mastered': mastered_count,
+            'words_due': ready_for_review
+        }), 200
+
+    @app.route('/api/stats/levels', methods=['GET'])
+    def get_stats_levels():
+        """Get word count by level for a user"""
+        user_id = request.args.get('user_id')
+
+        if not user_id:
+            return jsonify({'error': 'user_id required'}), 400
+
+        # Get user to verify exists
+        user = db.session.get(User, user_id)
+        if not user:
+            return jsonify({'error': 'User not found'}), 404
+
+        # Count words by level (exclude deleted words)
+        level_counts = {0: 0, 1: 0, 2: 0, 3: 0, 4: 0}
+
+        user_progress = db.session.query(UserWordProgress).filter_by(user_id=user_id).all()
+        for progress in user_progress:
+            # Skip deleted words
+            if progress.is_deleted:
+                continue
+            if progress.level in level_counts:
+                level_counts[progress.level] += 1
+
+        # Total words in database
+        total_words = db.session.query(Word).count()
+
+        # Words not started (no progress)
+        words_not_started = total_words - len(user_progress)
+
+        return jsonify({
+            'by_level': level_counts,
+            'not_started': words_not_started,
+            'total': total_words
+        }), 200
+

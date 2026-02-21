@@ -1,0 +1,415 @@
+[
+  {
+    "context": "Anna heter jag. ___ är student.",
+    "answer": "Hon",
+    "translation": "My name is Anna. She is a student.",
+    "type": "subject",
+    "level": 1
+  },
+  {
+    "context": "Titta på katten där borta. ___ är svart.",
+    "answer": "Den",
+    "translation": "Look at that cat over there. It is black.",
+    "type": "subject",
+    "level": 1
+  },
+  {
+    "context": "Vill du ha ett äpple? ___ är rött och sött.",
+    "answer": "Det",
+    "translation": "Do you want an apple? It is red and sweet.",
+    "type": "subject",
+    "level": 1
+  },
+  {
+    "context": "Heter du Erik? Ja, ___ är lärare.",
+    "answer": "jag",
+    "translation": "Are you named Erik? Yes, I am a teacher.",
+    "type": "subject",
+    "level": 1
+  },
+  {
+    "context": "Syskon är vi. ___ har det bra.",
+    "answer": "Vi",
+    "translation": "We are siblings. We are doing well.",
+    "type": "subject",
+    "level": 1
+  },
+  {
+    "context": "Föräldrar bor i Göteborg. ___ är gifta.",
+    "answer": "De",
+    "translation": "Parents live in Gothenburg. They are married.",
+    "type": "subject",
+    "level": 1
+  },
+  {
+    "context": "Jag ser Erik ofta. Idag ser jag ___.",
+    "answer": "honom",
+    "translation": "I see Erik often. Today I see him.",
+    "type": "object",
+    "level": 1
+  },
+  {
+    "context": "Känner du Anna? På stan ser jag ___.",
+    "answer": "henne",
+    "translation": "Do you know Anna? In town I see her.",
+    "type": "object",
+    "level": 1
+  },
+  {
+    "context": "Det finns en bil till salu. Jag vill köpa ___.",
+    "answer": "den",
+    "translation": "There is a car for sale. I want to buy it.",
+    "type": "object",
+    "level": 1
+  },
+  {
+    "context": "Där borta står ett hus. Jag vill köpa ___.",
+    "answer": "det",
+    "translation": "Over there stands a house. I want to buy it.",
+    "type": "object",
+    "level": 1
+  },
+  {
+    "context": "Det här är en bok. Det är ___ bok.",
+    "answer": "min",
+    "translation": "This is a book. It is my book.",
+    "type": "possessive",
+    "level": 1
+  },
+  {
+    "context": "Ser du katten? Det är ___ katt.",
+    "answer": "min",
+    "translation": "Do you see the cat? It is my cat.",
+    "type": "possessive",
+    "level": 1
+  },
+  {
+    "context": "Pojken har en bil. Det är ___ bil.",
+    "answer": "hans",
+    "translation": "The boy has a car. It is his car.",
+    "type": "possessive",
+    "level": 1
+  },
+  {
+    "context": "Flickan har ett hus. Det är ___ hus.",
+    "answer": "hennes",
+    "translation": "The girl has a house. It is her house.",
+    "type": "possessive",
+    "level": 1
+  },
+  {
+    "context": "Vi äger en bil. Det är ___ bil.",
+    "answer": "vår",
+    "translation": "We own a car. It is our car.",
+    "type": "possessive",
+    "level": 1
+  },
+  {
+    "context": "Där är några personer. Det är ___ bil.",
+    "answer": "deras",
+    "translation": "There are some people. It is their car.",
+    "type": "possessive",
+    "level": 1
+  },
+  {
+    "context": "Pojken tvättar händerna. Han tvättar ___ händer.",
+    "answer": "sina",
+    "translation": "The boy washes his hands. He washes his hands.",
+    "type": "reflexive",
+    "level": 1
+  },
+  {
+    "context": "Flickan kammade håret. Hon kammade ___ hår.",
+    "answer": "sitt",
+    "translation": "The girl combed her hair. She combed her hair.",
+    "type": "reflexive",
+    "level": 1
+  },
+  {
+    "context": "Läraren gillar jobbet. Han gillar ___ jobb.",
+    "answer": "sitt",
+    "translation": "The teacher likes the job. He likes his job.",
+    "type": "reflexive",
+    "level": 2
+  },
+  {
+    "context": "Barnen tittade i spegeln. De tittade på ___.",
+    "answer": "sig",
+    "translation": "The children looked in the mirror. They looked at themselves.",
+    "type": "reflexive",
+    "level": 2
+  },
+  {
+    "context": "Pojken heter Lars. ___ är 20 år gammal.",
+    "answer": "Han",
+    "translation": "The boy is named Lars. He is 20 years old.",
+    "type": "subject",
+    "level": 2
+  },
+  {
+    "context": "Flickan heter Lisa. ___ studerar medicin.",
+    "answer": "Hon",
+    "translation": "The girl is named Lisa. She studies medicine.",
+    "type": "subject",
+    "level": 2
+  },
+  {
+    "context": "Boken ligger på bordet. ___ är röd.",
+    "answer": "Den",
+    "translation": "The book is on the table. It is red.",
+    "type": "subject",
+    "level": 2
+  },
+  {
+    "context": "Glaset är tomt. ___ var fullt förut.",
+    "answer": "Det",
+    "translation": "The glass is empty. It was full before.",
+    "type": "subject",
+    "level": 2
+  },
+  {
+    "context": "Jag träffade Lars igår. ___ var trevlig.",
+    "answer": "Han",
+    "translation": "I met Lars yesterday. He was nice.",
+    "type": "subject",
+    "level": 2
+  },
+  {
+    "context": "Jag mötte Lisa igår. ___ var glad.",
+    "answer": "Hon",
+    "translation": "I met Lisa yesterday. She was happy.",
+    "type": "subject",
+    "level": 2
+  },
+  {
+    "context": "Där ute leker barnen. ___ leker i trädgården.",
+    "answer": "De",
+    "translation": "Out there the children are playing. They are playing in the garden.",
+    "type": "subject",
+    "level": 2
+  },
+  {
+    "context": "Jag hittade en bok. Jag läser ___ nu.",
+    "answer": "den",
+    "translation": "I found a book. I am reading it now.",
+    "type": "object",
+    "level": 2
+  },
+  {
+    "context": "Jag såg en gammal vän. Jag hälsade på ___.",
+    "answer": "honom",
+    "translation": "I saw an old friend. I greeted him.",
+    "type": "object",
+    "level": 2
+  },
+  {
+    "context": "Jag såg min syster. Jag ringde till ___.",
+    "answer": "henne",
+    "translation": "I saw my sister. I called her.",
+    "type": "object",
+    "level": 2
+  },
+  {
+    "context": "Jag hittade nycklarna. Jag tar ___.",
+    "answer": "dem",
+    "translation": "I found the keys. I take them.",
+    "type": "object",
+    "level": 2
+  },
+  {
+    "context": "Vi ska åka nu. Kommer ___ med?",
+    "answer": "ni",
+    "translation": "We are going now. Are you coming with?",
+    "type": "object",
+    "level": 2
+  },
+  {
+    "context": "Hjälp mig snälla! Hjälp ___!",
+    "answer": "mig",
+    "translation": "Help me please! Help me!",
+    "type": "object",
+    "level": 2
+  },
+  {
+    "context": "Maria gillar inte bilen. Hon säljer ___.",
+    "answer": "den",
+    "translation": "Maria doesn't like the car. She sells it.",
+    "type": "object",
+    "level": 2
+  },
+  {
+    "context": "Johan har tappat plånboken. Han letar efter ___.",
+    "answer": "den",
+    "translation": "Johan has lost his wallet. He is looking for it.",
+    "type": "object",
+    "level": 2
+  },
+  {
+    "context": "Jag bor i ett hus. Det är ___ hus.",
+    "answer": "mitt",
+    "translation": "I live in a house. It is my house.",
+    "type": "possessive",
+    "level": 2
+  },
+  {
+    "context": "Vi bor i en lägenhet. Det är ___ lägenhet.",
+    "answer": "vår",
+    "translation": "We live in an apartment. It is our apartment.",
+    "type": "possessive",
+    "level": 2
+  },
+  {
+    "context": "Pojken älskar sin fru. Han älskar ___ fru.",
+    "answer": "sin",
+    "translation": "The boy loves his wife. He loves his wife.",
+    "type": "reflexive",
+    "level": 2
+  },
+  {
+    "context": "Flickan kysste sin man. Hon kysste ___ man.",
+    "answer": "sin",
+    "translation": "The girl kissed her husband. She kissed her husband.",
+    "type": "reflexive",
+    "level": 2
+  },
+  {
+    "context": "Makarna köpte en bil. Det är ___ bil.",
+    "answer": "deras",
+    "translation": "The couple bought a car. It is their car.",
+    "type": "possessive",
+    "level": 2
+  },
+  {
+    "context": "Har du en penna? Kan jag låna ___?",
+    "answer": "den",
+    "translation": "Do you have a pen? Can I borrow it?",
+    "type": "object",
+    "level": 2
+  },
+  {
+    "context": "Anna har ett problem. Hon löser ___ själv.",
+    "answer": "det",
+    "translation": "Anna has a problem. She solves it herself.",
+    "type": "object",
+    "level": 2
+  },
+  {
+    "context": "Lars skyller på sig själv. Han skyller på ___.",
+    "answer": "sig",
+    "translation": "Lars blames himself. He blames himself.",
+    "type": "reflexive",
+    "level": 3
+  },
+  {
+    "context": "Lisa känner sig sjuk. Hon mår ___ dåligt.",
+    "answer": "sig",
+    "translation": "Lisa feels sick. She feels bad.",
+    "type": "reflexive",
+    "level": 3
+  },
+  {
+    "context": "Vännerna gladde sig åt nyheten. De blev ___ glada.",
+    "answer": "sig",
+    "translation": "The friends rejoiced at the news. They became happy.",
+    "type": "reflexive",
+    "level": 3
+  },
+  {
+    "context": "Pojken skäms över sig. Han skäms över ___.",
+    "answer": "sig",
+    "translation": "The boy is ashamed of himself. He is ashamed of himself.",
+    "type": "reflexive",
+    "level": 3
+  },
+  {
+    "context": "Flickan tvättade sig. Hon tvättade ___ noggrant.",
+    "answer": "sig",
+    "translation": "The girl washed herself. She washed herself carefully.",
+    "type": "reflexive",
+    "level": 3
+  },
+  {
+    "context": "Gästerna räddade sig från branden. De räddade ___.",
+    "answer": "sig",
+    "translation": "The guests saved themselves from the fire. They saved themselves.",
+    "type": "reflexive",
+    "level": 3
+  },
+  {
+    "context": "Mannen sätter sig på stolen. Han sätter ___.",
+    "answer": "sig",
+    "translation": "The man sits himself on the chair. He sits down.",
+    "type": "reflexive",
+    "level": 3
+  },
+  {
+    "context": "Kvinnan köper sig en ny klänning. Hon köper ___ en klänning.",
+    "answer": "sig",
+    "translation": "The woman buys herself a new dress. She buys herself a dress.",
+    "type": "reflexive",
+    "level": 3
+  },
+  {
+    "context": "Syskonen bråkar med varandra. De bråkar med ___.",
+    "answer": "varandra",
+    "translation": "The siblings fight with each other. They fight with each other.",
+    "type": "reciprocal",
+    "level": 3
+  },
+  {
+    "context": "Grannarna hjälper varandra. De hjälper ___.",
+    "answer": "varandra",
+    "translation": "The neighbors help each other. They help each other.",
+    "type": "reciprocal",
+    "level": 3
+  },
+  {
+    "context": "Vi träffas ofta. Vi ser ___ ofta.",
+    "answer": "varandra",
+    "translation": "We meet often. We see each other often.",
+    "type": "reciprocal",
+    "level": 3
+  },
+  {
+    "context": "Kollegorna talar med varandra. De talar med ___.",
+    "answer": "varandra",
+    "translation": "The colleagues speak with each other. They speak with each other.",
+    "type": "reciprocal",
+    "level": 3
+  },
+  {
+    "context": "Lars far är gammal. Det är ___ far.",
+    "answer": "hans",
+    "translation": "Lars's father is old. It is his father.",
+    "type": "possessive",
+    "level": 3
+  },
+  {
+    "context": "Annas mor är sjuk. Det är ___ mor.",
+    "answer": "hennes",
+    "translation": "Anna's mother is sick. It is her mother.",
+    "type": "possessive",
+    "level": 3
+  },
+  {
+    "context": "Grannas barn är vackra. Det är ___ barn.",
+    "answer": "deras",
+    "translation": "The neighbors' children are beautiful. They are their children.",
+    "type": "possessive",
+    "level": 3
+  },
+  {
+    "context": "Vårt hus är stort. Det är ___ hus.",
+    "answer": "vårt",
+    "translation": "Our house is large. It is our house.",
+    "type": "possessive",
+    "level": 3
+  },
+  {
+    "context": "Er bil är ny. Det är ___ bil.",
+    "answer": "er",
+    "translation": "Your (plural) car is new. It is your car.",
+    "type": "possessive",
+    "level": 3
+  }
+]

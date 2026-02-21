@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Flashcards — Swedish Words</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        .flashcard-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 10px 20px 20px 20px;
+            text-align: center;
+        }
+
+        .card-state {
+            display: none;
+        }
+
+        .card-state.active {
+            display: block;
+        }
+
+        .flashcard {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 30px 24px;
+            color: white;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flashcard::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .translation {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .word {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .card-level {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .btn-show {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 36px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-show:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-show:active {
+            transform: translateY(0);
+        }
+
+        .review-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn-delete-card {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            color: white;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-delete-card svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .btn-delete-card:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .btn-delete-card:active {
+            transform: scale(0.95);
+        }
+
+        .btn-review {
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 150px;
+        }
+
+        .btn-correct {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-correct:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-incorrect {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-incorrect:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .loading-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .flashcard {
+                padding: 24px 20px;
+                min-height: 160px;
+            }
+
+            .btn-delete-card {
+                padding: 6px;
+            }
+
+            .btn-delete-card svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .translation {
+                font-size: 22px;
+            }
+
+            .word {
+                font-size: 32px;
+            }
+
+            .review-buttons {
+                flex-direction: column;
+            }
+
+            .btn-review {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+            <a href="/" style="text-decoration:none;color:#05323d;opacity:0.6;transition:opacity 0.2s;display:flex;align-items:center;gap:6px" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </a>
+            <h2>Flashcards</h2>
+            <a href="/flashcards-settings" style="text-decoration:none;color:#05323d;opacity:0.6;transition:opacity 0.2s" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v6m0 6v6"></path>
+                    <path d="m4.93 4.93 4.24 4.24m5.66 5.66 4.24 4.24"></path>
+                    <path d="M1 12h6m6 0h6"></path>
+                    <path d="m4.93 19.07 4.24-4.24m5.66-5.66 4.24-4.24"></path>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Stats Bar -->
+        <div id="statsSection" style="display:none; border-bottom:1px solid #e2e8f0; border-top:1px solid #e2e8f0; padding:10px 20px; background:#f8fafc;">
+            <div style="display:flex; justify-content:center; gap:40px;">
+                <div style="text-align:center;">
+                    <div style="font-size:24px; font-weight:700; color:#3b82f6; line-height:1;" id="statToday">0</div>
+                    <div style="font-size:11px; color:#64748b; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; margin-top:2px;">Today</div>
+                </div>
+                <div style="text-align:center;">
+                    <div style="font-size:24px; font-weight:700; color:#8b5cf6; line-height:1;" id="statSession">0</div>
+                    <div style="font-size:11px; color:#64748b; font-weight:500; text-transform:uppercase; letter-spacing:0.5px; margin-top:2px;">Session</div>
+                </div>
+            </div>
+            <!-- Levels Table -->
+            <div style="margin-top:15px; padding-top:15px; border-top:1px solid #e2e8f0;">
+                <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:8px; text-align:center;">
+                    <div style="background:#fee2e2; border-radius:8px; padding:8px;">
+                        <div style="font-size:20px; font-weight:700; color:#dc2626;" id="level0">0</div>
+                        <div style="font-size:10px; color:#991b1b; font-weight:600; margin-top:2px;">Level 0<br>1m</div>
+                    </div>
+                    <div style="background:#fef3c7; border-radius:8px; padding:8px;">
+                        <div style="font-size:20px; font-weight:700; color:#d97706;" id="level1">0</div>
+                        <div style="font-size:10px; color:#92400e; font-weight:600; margin-top:2px;">Level 1<br>1d</div>
+                    </div>
+                    <div style="background:#d1fae5; border-radius:8px; padding:8px;">
+                        <div style="font-size:20px; font-weight:700; color:#059669;" id="level2">0</div>
+                        <div style="font-size:10px; color:#065f46; font-weight:600; margin-top:2px;">Level 2<br>3d</div>
+                    </div>
+                    <div style="background:#dbeafe; border-radius:8px; padding:8px;">
+                        <div style="font-size:20px; font-weight:700; color:#2563eb;" id="level3">0</div>
+                        <div style="font-size:10px; color:#1e40af; font-weight:600; margin-top:2px;">Level 3<br>7d</div>
+                    </div>
+                    <div style="background:#e0e7ff; border-radius:8px; padding:8px;">
+                        <div style="font-size:20px; font-weight:700; color:#7c3aed;" id="level4">0</div>
+                        <div style="font-size:10px; color:#5b21b6; font-weight:600; margin-top:2px;">Level 4<br>21d</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard-container">
+            <!-- Loading State -->
+            <div class="card-state active" id="loadingState">
+                <div class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <p>Loading...</p>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="card-state" id="emptyState">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    <h3 style="font-size: 20px; margin-bottom: 8px;" id="emptyStateTitle">All cards learned!</h3>
+                    <p id="emptyStateMessage">Come back later for review</p>
+                    <div id="telegramIdForm" style="display:none; margin-top: 20px;">
+                        <input
+                            type="number"
+                            id="telegramIdInput"
+                            placeholder="Enter your Telegram ID"
+                            onkeypress="if(event.key === 'Enter') submitTelegramId()"
+                            style="padding: 12px 16px; font-size: 16px; border: 2px solid #e2e8f0; border-radius: 12px; width: 250px; text-align: center;"
+                        />
+                        <button
+                            onclick="submitTelegramId()"
+                            style="margin-top: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 12px 32px; font-size: 16px; font-weight: 700; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);"
+                        >
+                            Start
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card: Question (show translation) -->
+            <div class="card-state" id="cardQuestion">
+                <div class="flashcard">
+                    <button class="btn-delete-card" onclick="deleteCard()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                    </button>
+                    <div class="card-content">
+                        <div class="translation" id="translationText">house</div>
+                        <!-- Placeholder for word to maintain height -->
+                        <div class="word-placeholder" id="wordPlaceholder" style="height:58px; opacity:0; pointer-events:none;"></div>
+                        <div class="card-details" id="detailsTextQuestion" style="font-size:14px; opacity:0.8; margin-top:8px;"></div>
+                        <div class="card-example" id="exampleContainerQuestion" style="display:none; margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.2);">
+                            <div class="example-swedish" id="exampleSwedishQuestion" style="font-size:15px; font-style:italic; opacity:0.95;"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Show button -->
+                <div class="review-buttons" style="margin-top:15px;">
+                    <button class="btn-show" onclick="showAnswer()">Show</button>
+                </div>
+            </div>
+
+            <!-- Card: Answer (show word + buttons) -->
+            <div class="card-state" id="cardAnswer">
+                <div class="flashcard">
+                    <button class="btn-delete-card" onclick="deleteCard()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                    </button>
+                    <div class="card-content">
+                        <div class="translation" id="translationTextAnswer">house</div>
+                        <div class="word" id="wordText">hus</div>
+                        <div class="card-details" id="detailsText" style="font-size:14px; opacity:0.8; margin-top:8px;"></div>
+                        <div class="card-example" id="exampleContainerAnswer" style="display:none; margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.2);">
+                            <div class="example-swedish" id="exampleSwedishAnswer" style="font-size:14px; opacity:0.9;"></div>
+                            <div class="example-english" id="exampleEnglishAnswer" style="font-size:13px; opacity:0.8; margin-top:4px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Container with same height as question state -->
+                <div style="position:relative; margin-top:15px;">
+                    <div class="review-buttons">
+                        <button class="btn-review btn-incorrect" onclick="submitReview(false)">Incorrect</button>
+                        <button class="btn-review btn-correct" onclick="submitReview(true)">Correct</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+
+        // Initialize Telegram WebApp
+        tg.ready();
+        tg.expand();
+
+        let currentUserId = null;
+        let currentCard = null;
+        let nextCard = null;  // Single prefetched next card
+        let isLoadingNext = false;
+        let flashcardMode = 'word_first';  // User preference (Swedish word first)
+        let sessionReviewCount = 0;  // Client-side session counter
+        let recentWordIds = [];  // Track last 5 shown word IDs to prevent repeats
+
+        // Local stats cache
+        let statsToday = 0;
+        let levelCounts = {0: 0, 1: 0, 2: 0, 3: 0, 4: 0};  // Local level tracking
+        let lastLevelSync = 0;  // Timestamp of last server sync
+
+        function showState(stateId) {
+            document.querySelectorAll('.card-state').forEach(el => el.classList.remove('active'));
+            document.getElementById(stateId).classList.add('active');
+        }
+
+        function updateStatsDisplay() {
+            document.getElementById('statToday').textContent = statsToday;
+            document.getElementById('statSession').textContent = sessionReviewCount;
+            document.getElementById('statsSection').style.display = 'block';
+        }
+
+        function updateLevelsDisplay() {
+            document.getElementById('level0').textContent = levelCounts[0];
+            document.getElementById('level1').textContent = levelCounts[1];
+            document.getElementById('level2').textContent = levelCounts[2];
+            document.getElementById('level3').textContent = levelCounts[3];
+            document.getElementById('level4').textContent = levelCounts[4];
+        }
+
+        async function loadLevelsStats() {
+            if (!currentUserId) {
+                console.log('[loadLevelsStats] No currentUserId, skipping');
+                return;
+            }
+
+            try {
+                const url = `/api/stats/levels?user_id=${currentUserId}`;
+                console.log('[loadLevelsStats] Fetching:', url);
+                const response = await fetch(url);
+
+                console.log('[loadLevelsStats] Response status:', response.status);
+
+                if (!response.ok) {
+                    console.error('[loadLevelsStats] API response not OK:', response.status);
+                    return;
+                }
+
+                const stats = await response.json();
+                console.log('[loadLevelsStats] Loaded stats:', stats);
+
+                // Update local cache with server data
+                levelCounts = stats.by_level || {0: 0, 1: 0, 2: 0, 3: 0, 4: 0};
+                lastLevelSync = Date.now();
+
+                console.log('[loadLevelsStats] Updated levelCounts:', levelCounts);
+                updateLevelsDisplay();
+            } catch (error) {
+                console.error('[loadLevelsStats] Error:', error);
+            }
+        }
+
+        async function submitTelegramId() {
+            const telegramId = document.getElementById('telegramIdInput').value.trim();
+
+            if (!telegramId) {
+                alert('Please enter your Telegram ID');
+                return;
+            }
+
+            const userId = parseInt(telegramId);
+            if (isNaN(userId) || userId <= 0) {
+                alert('Please enter a valid Telegram ID (numbers only)');
+                return;
+            }
+
+            try {
+                // Create/get user with this ID
+                const response = await fetch('/api/user', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: userId,
+                        username: null,
+                        first_name: 'User',
+                        last_name: null
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to initialize user');
+                }
+
+                const data = await response.json();
+                currentUserId = data.id;
+                flashcardMode = data.flashcard_mode || 'word_first';
+
+                // Save to localStorage
+                localStorage.setItem('telegram_user_id', userId);
+                localStorage.setItem('flashcard_mode', flashcardMode);
+
+                loadStats();
+                loadLevelsStats();
+                loadNextCard();
+            } catch (error) {
+                console.error('Error initializing user:', error);
+                alert('Error initializing user. Please try again.');
+            }
+        }
+
+        async function loadStats() {
+            if (!currentUserId) return;
+
+            try {
+                const response = await fetch(`/api/stats?user_id=${currentUserId}`);
+                if (!response.ok) return;
+
+                const stats = await response.json();
+
+                statsToday = stats.reviewed_today;
+
+                updateStatsDisplay();
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function initUser() {
+            const initData = tg.initDataUnsafe;
+            const user = initData?.user;
+
+            // Check localStorage for saved flashcard mode
+            const savedMode = localStorage.getItem('flashcard_mode');
+            if (savedMode) {
+                flashcardMode = savedMode;
+            }
+
+            if (!user) {
+                // Try to get saved user ID from localStorage
+                const savedUserId = localStorage.getItem('telegram_user_id');
+
+                if (savedUserId) {
+                    // Use saved user ID
+                    currentUserId = parseInt(savedUserId);
+                    // Check localStorage for saved mode
+                    const savedMode = localStorage.getItem('flashcard_mode');
+                    if (savedMode) {
+                        flashcardMode = savedMode;
+                    }
+                    loadStats();
+                    loadLevelsStats();
+                    loadNextCard();
+
+                    // Start periodic sync every 60 seconds
+                    setInterval(() => {
+                        loadLevelsStats();
+                    }, 60000);
+
+                    return;
+                }
+
+                // Show Telegram ID input form
+                showState('emptyState');
+                document.getElementById('emptyStateTitle').textContent = 'Enter your Telegram ID';
+                document.getElementById('emptyStateMessage').textContent = 'You can find your ID by messaging @userinfobot on Telegram';
+                document.getElementById('telegramIdForm').style.display = 'block';
+                return;
+            }
+
+            // Save user ID to localStorage for future use
+            localStorage.setItem('telegram_user_id', user.id);
+
+            try {
+                const response = await fetch('/api/user', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: user.id,
+                        username: user.username,
+                        first_name: user.first_name,
+                        last_name: user.last_name
+                    })
+                });
+
+                if (!response.ok) throw new Error('Failed to init user');
+
+                const data = await response.json();
+                currentUserId = data.id;
+                flashcardMode = data.flashcard_mode || 'word_first';
+                // Save mode to localStorage
+                localStorage.setItem('flashcard_mode', flashcardMode);
+
+                loadStats();
+                loadLevelsStats();
+                loadNextCard();
+
+                // Start periodic sync every 60 seconds
+                setInterval(() => {
+                    loadLevelsStats();
+                }, 60000);
+            } catch (error) {
+                console.error('Error initializing user:', error);
+                showState('emptyState');
+                document.querySelector('#emptyState h3').textContent = 'Error';
+                document.querySelector('#emptyState p').textContent = 'Please try again later';
+            }
+        }
+
+        async function loadNextCard(previousWordId = null) {
+            if (!currentUserId) return;
+
+            // Add previous word to history BEFORE switching to next card
+            if (previousWordId !== null) {
+                // Only add if not already in history
+                if (!recentWordIds.includes(previousWordId)) {
+                    recentWordIds.push(previousWordId);
+                    // Keep only last 5 word IDs
+                    if (recentWordIds.length > 5) {
+                        recentWordIds.shift();
+                    }
+                }
+            }
+
+            // If we already have a prefetched card, use it
+            if (nextCard) {
+                currentCard = nextCard;
+                nextCard = null;
+                displayCard();
+                prefetchNextCard();
+                return;
+            }
+
+            // Build URL with all recent word IDs to exclude
+            let url = `/api/cards/next?user_id=${currentUserId}`;
+            if (recentWordIds.length > 0) {
+                url += `&exclude=${recentWordIds.join(',')}`;
+            }
+
+            // Load card
+            try {
+                const response = await fetch(url);
+
+                if (response.status === 404) {
+                    showState('emptyState');
+                    document.querySelector('#emptyState h3').textContent = 'All cards learned!';
+                    document.querySelector('#emptyState p').textContent = 'Come back later for review';
+                    return;
+                }
+
+                if (!response.ok) throw new Error('Failed to load card');
+
+                currentCard = await response.json();
+                displayCard();
+                prefetchNextCard();
+            } catch (error) {
+                console.error('Error loading card:', error);
+                alert('Error loading card');
+            }
+        }
+
+        async function prefetchNextCard() {
+            if (!currentUserId || isLoadingNext) {
+                return;
+            }
+
+            isLoadingNext = true;
+            try {
+                // Build exclude list: recent history + current card
+                const excludeIds = [...recentWordIds];
+                if (currentCard && !excludeIds.includes(currentCard.word_id)) {
+                    excludeIds.push(currentCard.word_id);
+                }
+
+                let url = `/api/cards/next?user_id=${currentUserId}`;
+                if (excludeIds.length > 0) {
+                    url += `&exclude=${excludeIds.join(',')}`;
+                }
+
+                const response = await fetch(url);
+
+                if (response.status === 404) {
+                    // No more cards, that's ok
+                    nextCard = null;
+                    return;
+                }
+
+                if (!response.ok) throw new Error('Failed to prefetch card');
+
+                const card = await response.json();
+
+                // Check if the prefetched card is in recent history or is current card (double-check)
+                if (recentWordIds.includes(card.word_id) || (currentCard && card.word_id === currentCard.word_id)) {
+                    nextCard = null;
+                    return;
+                }
+
+                nextCard = card;
+            } catch (error) {
+                console.error('[prefetch] Error:', error);
+                nextCard = null;
+            } finally {
+                isLoadingNext = false;
+            }
+        }
+
+        function displayCard() {
+            // Check localStorage for latest mode setting
+            const savedMode = localStorage.getItem('flashcard_mode');
+            if (savedMode) {
+                flashcardMode = savedMode;
+            }
+
+            const questionEl = document.getElementById('translationText');
+            const answerQuestionEl = document.getElementById('translationTextAnswer');
+            const answerWordEl = document.getElementById('wordText');
+
+            // Determine what to show based on user's flashcard mode
+            if (flashcardMode === 'word_first') {
+                // Show Swedish word first, then translation
+                questionEl.textContent = currentCard.word;
+                answerQuestionEl.textContent = currentCard.word;
+                answerWordEl.textContent = currentCard.translation;
+            } else {
+                // Show translation first (default), then Swedish word
+                questionEl.textContent = currentCard.translation;
+                answerQuestionEl.textContent = currentCard.translation;
+                answerWordEl.textContent = currentCard.word;
+            }
+
+            // Show example in question (same language as the displayed text)
+            const exampleContainerQuestion = document.getElementById('exampleContainerQuestion');
+            const exampleSwedishQuestion = document.getElementById('exampleSwedishQuestion');
+
+            // Show Swedish example if in word_first mode, otherwise show English
+            if (flashcardMode === 'word_first' && currentCard.example_swedish) {
+                exampleSwedishQuestion.textContent = currentCard.example_swedish;
+                exampleContainerQuestion.style.display = 'block';
+            } else if (flashcardMode !== 'word_first' && currentCard.example_english) {
+                exampleSwedishQuestion.textContent = currentCard.example_english;
+                exampleContainerQuestion.style.display = 'block';
+            } else {
+                exampleContainerQuestion.style.display = 'none';
+            }
+
+            // Show details if available (for both question and answer states)
+            const detailsElQuestion = document.getElementById('detailsTextQuestion');
+            const detailsElAnswer = document.getElementById('detailsText');
+            if (currentCard.details) {
+                detailsElQuestion.textContent = currentCard.details;
+                detailsElAnswer.textContent = currentCard.details;
+            } else {
+                // Use placeholder to maintain height
+                detailsElQuestion.innerHTML = '&nbsp;';
+                detailsElAnswer.innerHTML = '&nbsp;';
+            }
+            detailsElQuestion.style.display = 'block';
+            detailsElAnswer.style.display = 'block';
+
+            // Prepare example for answer (Swedish + English)
+            const exampleContainerAnswer = document.getElementById('exampleContainerAnswer');
+            const exampleSwedishAnswer = document.getElementById('exampleSwedishAnswer');
+            const exampleEnglishAnswer = document.getElementById('exampleEnglishAnswer');
+
+            if (currentCard.example_swedish && currentCard.example_english) {
+                exampleSwedishAnswer.textContent = currentCard.example_swedish;
+                exampleEnglishAnswer.textContent = currentCard.example_english;
+                exampleContainerAnswer.style.display = 'block';
+            } else {
+                exampleContainerAnswer.style.display = 'none';
+            }
+
+            showState('cardQuestion');
+        }
+
+        function showAnswer() {
+            showState('cardAnswer');
+        }
+
+        async function submitReview(correct) {
+            if (!currentCard || !currentUserId) return;
+
+            // Store current word_id BEFORE loading next card
+            const currentWordId = currentCard.word_id;
+
+            // Update local level stats
+            const currentLevel = currentCard.level; // Can be null for new words
+
+            if (correct) {
+                // New word (level is null) -> level 1 (server increments from 0 to 1)
+                // Existing word -> move to next level
+                if (currentLevel === null) {
+                    levelCounts[1]++;
+                } else {
+                    levelCounts[currentLevel]--;
+                    const newLevel = Math.min(currentLevel + 1, 4);
+                    levelCounts[newLevel]++;
+                }
+            } else {
+                // New word (level is null) -> level 0
+                // Existing word -> reset to level 0
+                if (currentLevel === null) {
+                    levelCounts[0]++;
+                } else {
+                    levelCounts[currentLevel]--;
+                    levelCounts[0]++;
+                }
+            }
+
+            updateLevelsDisplay();
+
+            // Update local stats immediately
+            sessionReviewCount++;
+            statsToday++;
+            updateStatsDisplay();
+
+            // Haptic feedback (only in Telegram)
+            try {
+                if (correct) {
+                    tg.HapticFeedback.notificationOccurred('success');
+                } else {
+                    tg.HapticFeedback.notificationOccurred('error');
+                }
+            } catch (e) {
+                // Ignore if not in Telegram
+            }
+
+            // Send review to server in background
+            fetch(`/api/cards/${currentWordId}/review`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    user_id: currentUserId,
+                    correct: correct
+                })
+            }).catch(error => {
+                // Silent fail - user already sees the next card
+            });
+
+            // Load next card
+            loadNextCard(currentWordId);
+        }
+
+        async function deleteCard() {
+            if (!currentCard || !currentUserId) return;
+
+            // Store current word_id BEFORE loading next card
+            const currentWordId = currentCard.word_id;
+
+            // Update local level stats if word has a level assigned
+            const currentLevel = currentCard.level;
+            if (currentLevel !== null && currentLevel >= 0 && currentLevel <= 4) {
+                levelCounts[currentLevel]--;
+                updateLevelsDisplay();
+            }
+
+            // Load next card immediately, passing the current word ID to add to history
+            loadNextCard(currentWordId);
+
+            // Haptic feedback
+            try {
+                tg.HapticFeedback.notificationOccurred('warning');
+            } catch (e) {
+                // Ignore if not in Telegram
+            }
+
+            // Send delete request to server in background
+            fetch(`/api/cards/${currentWordId}/delete`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    user_id: currentUserId
+                })
+            }).catch(error => {
+                // Silent fail - user already sees the next card
+            });
+        }
+
+        // Initialize on load
+        initUser();
+    </script>
+</body>
+</html>

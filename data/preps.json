@@ -1,0 +1,884 @@
+[
+  {
+    "sentence": "resa ___ Stockholm",
+    "answer": "till",
+    "meaning": "travel to Stockholm",
+    "category": "directions"
+  },
+  {
+    "sentence": "köpa ___ affären",
+    "answer": "i",
+    "meaning": "buy in the shop",
+    "category": "places"
+  },
+  {
+    "sentence": "delta ___ konferensen",
+    "answer": "i",
+    "meaning": "participate in the conference",
+    "category": "places"
+  },
+  {
+    "sentence": "gå ___ tåget",
+    "answer": "på",
+    "meaning": "board the train",
+    "category": "places"
+  },
+  {
+    "sentence": "stå ___ fönstret",
+    "answer": "vid",
+    "meaning": "stand by the window",
+    "category": "places"
+  },
+  {
+    "sentence": "sitta ___ bordet",
+    "answer": "vid",
+    "meaning": "sit at the table",
+    "category": "places"
+  },
+  {
+    "sentence": "stå ___ kö",
+    "answer": "i",
+    "meaning": "stand in line",
+    "category": "places"
+  },
+  {
+    "sentence": "stå i skuld ___ banken",
+    "answer": "till",
+    "meaning": "be indebted to the bank",
+    "category": "possession"
+  },
+  {
+    "sentence": "påminna någon ___ mötet",
+    "answer": "om",
+    "meaning": "remind someone about the meeting",
+    "category": "verbs"
+  },
+  {
+    "sentence": "se fram ___ semestern",
+    "answer": "emot",
+    "meaning": "look forward to the holiday",
+    "category": "verbs"
+  },
+  {
+    "sentence": "vakna ___ morgonen",
+    "answer": "på",
+    "meaning": "wake up in the morning",
+    "category": "time"
+  },
+  {
+    "sentence": "jag jobbar ___ natten",
+    "answer": "på",
+    "meaning": "I work at night",
+    "category": "time"
+  },
+  {
+    "sentence": "sov du ___ natt",
+    "answer": "i",
+    "meaning": "did you sleep last night",
+    "category": "time"
+  },
+  {
+    "sentence": "mötet är ___ tisdag",
+    "answer": "på",
+    "meaning": "the meeting is on Tuesday",
+    "category": "time"
+  },
+  {
+    "sentence": "ska du resa ___ helgen",
+    "answer": "i",
+    "meaning": "are you traveling this weekend",
+    "category": "time"
+  },
+  {
+    "sentence": "vi reste ___ somras",
+    "answer": "i",
+    "meaning": "we traveled last summer",
+    "category": "time"
+  },
+  {
+    "sentence": "det hände ___ förra veckan",
+    "answer": "i",
+    "meaning": "it happened last week",
+    "category": "time"
+  },
+  {
+    "sentence": "vi badade ___ sommaren",
+    "answer": "under",
+    "meaning": "we swam during the summer",
+    "category": "time"
+  },
+  {
+    "sentence": "de har bott här ___ februari",
+    "answer": "sedan",
+    "meaning": "they have lived here since February",
+    "category": "time"
+  },
+  {
+    "sentence": "butiken är öppen ___ klockan fem",
+    "answer": "fram till",
+    "meaning": "the shop is open until five o'clock",
+    "category": "compound"
+  },
+  {
+    "sentence": "vänta här ___ imorgon",
+    "answer": "tills",
+    "meaning": "wait here until tomorrow",
+    "category": "time"
+  },
+  {
+    "sentence": "kom ___ mötet",
+    "answer": "före",
+    "meaning": "arrive before the meeting",
+    "category": "time"
+  },
+  {
+    "sentence": "ta en promenad ___ middagen",
+    "answer": "efter",
+    "meaning": "take a walk after dinner",
+    "category": "time"
+  },
+  {
+    "sentence": "festen slutade ___ midnatt",
+    "answer": "runt",
+    "meaning": "the party ended around midnight",
+    "category": "time"
+  },
+  {
+    "sentence": "telefonen ringde ___ natten",
+    "answer": "mitt i",
+    "meaning": "the phone rang in the middle of the night",
+    "category": "compound"
+  },
+  {
+    "sentence": "paketet skickades ___ natten",
+    "answer": "över",
+    "meaning": "the parcel was sent overnight",
+    "category": "time"
+  },
+  {
+    "sentence": "vi tror ___ framtiden på förbättring",
+    "answer": "i",
+    "meaning": "we believe in improvement in the future",
+    "category": "time"
+  },
+  {
+    "sentence": "vi anlände ___ midnatt",
+    "answer": "vid",
+    "meaning": "we arrived at midnight",
+    "category": "time"
+  },
+  {
+    "sentence": "många arbetar ___ dagen",
+    "answer": "under",
+    "meaning": "many work during the day",
+    "category": "time"
+  },
+  {
+    "sentence": "tänka ___ något",
+    "answer": "på",
+    "meaning": "think about",
+    "category": "verbs"
+  },
+  {
+    "sentence": "vänta ___ bussen",
+    "answer": "på",
+    "meaning": "wait for the bus",
+    "category": "verbs"
+  },
+  {
+    "sentence": "börja ___ jobbet",
+    "answer": "på",
+    "meaning": "start work",
+    "category": "verbs"
+  },
+  {
+    "sentence": "bero ___ situationen",
+    "answer": "på",
+    "meaning": "depend on the situation",
+    "category": "verbs"
+  },
+  {
+    "sentence": "prata ___ någon",
+    "answer": "med",
+    "meaning": "talk with someone",
+    "category": "means"
+  },
+  {
+    "sentence": "diskutera ___ projektet",
+    "answer": "om",
+    "meaning": "discuss the project",
+    "category": "verbs"
+  },
+  {
+    "sentence": "drömma ___ framtiden",
+    "answer": "om",
+    "meaning": "dream about the future",
+    "category": "verbs"
+  },
+  {
+    "sentence": "bli rädd ___ hunden",
+    "answer": "för",
+    "meaning": "be afraid of the dog",
+    "category": "verbs"
+  },
+  {
+    "sentence": "tacka ___ hjälpen",
+    "answer": "för",
+    "meaning": "thank for the help",
+    "category": "verbs"
+  },
+  {
+    "sentence": "anmäla sig ___ kursen",
+    "answer": "till",
+    "meaning": "register for the course",
+    "category": "reasons"
+  },
+  {
+    "sentence": "beroende ___ omständigheterna",
+    "answer": "på",
+    "meaning": "depending on the circumstances",
+    "category": "verbs"
+  },
+  {
+    "sentence": "lyssna ___ musik",
+    "answer": "på",
+    "meaning": "listen to music",
+    "category": "verbs"
+  },
+  {
+    "sentence": "bli arg ___ något",
+    "answer": "på",
+    "meaning": "be angry about something",
+    "category": "verbs"
+  },
+  {
+    "sentence": "förtjust ___ idén",
+    "answer": "i",
+    "meaning": "fond of the idea",
+    "category": "possession"
+  },
+  {
+    "sentence": "söka ___ jobbet",
+    "answer": "efter",
+    "meaning": "apply for the job/search for the job",
+    "category": "reasons"
+  },
+  {
+    "sentence": "leta ___ nycklarna",
+    "answer": "efter",
+    "meaning": "look for the keys",
+    "category": "reasons"
+  },
+  {
+    "sentence": "hoppas ___ framgång",
+    "answer": "på",
+    "meaning": "hope for success",
+    "category": "verbs"
+  },
+  {
+    "sentence": "gråta ___ glädje",
+    "answer": "av",
+    "meaning": "cry with joy",
+    "category": "reasons"
+  },
+  {
+    "sentence": "skylla ___ införandet",
+    "answer": "på",
+    "meaning": "blame for the introduction",
+    "category": "verbs"
+  },
+  {
+    "sentence": "lida ___ smärta",
+    "answer": "av",
+    "meaning": "suffer from pain",
+    "category": "reasons"
+  },
+  {
+    "sentence": "bestämma sig ___ att gå",
+    "answer": "för",
+    "meaning": "decide to go",
+    "category": "reasons"
+  },
+  {
+    "sentence": "övertyga någon ___ idén",
+    "answer": "om",
+    "meaning": "convince someone of the idea",
+    "category": "verbs"
+  },
+  {
+    "sentence": "förbereda sig ___ provet",
+    "answer": "för",
+    "meaning": "prepare for the exam",
+    "category": "reasons"
+  },
+  {
+    "sentence": "skilja ___ något",
+    "answer": "på",
+    "meaning": "distinguish between something",
+    "category": "verbs"
+  },
+  {
+    "sentence": "svara ___ frågan",
+    "answer": "på",
+    "meaning": "answer the question",
+    "category": "verbs"
+  },
+  {
+    "sentence": "rösta ___ partiet",
+    "answer": "på",
+    "meaning": "vote for the party",
+    "category": "verbs"
+  },
+  {
+    "sentence": "ta hand ___ katten",
+    "answer": "om",
+    "meaning": "take care of the cat",
+    "category": "verbs"
+  },
+  {
+    "sentence": "bekymra sig ___ framtiden",
+    "answer": "om",
+    "meaning": "worry about the future",
+    "category": "verbs"
+  },
+  {
+    "sentence": "förlita sig ___ kollegor",
+    "answer": "på",
+    "meaning": "rely on colleagues",
+    "category": "verbs"
+  },
+  {
+    "sentence": "vara intresserad ___ politik",
+    "answer": "av",
+    "meaning": "be interested in politics",
+    "category": "possession"
+  },
+  {
+    "sentence": "känna ___ reglerna",
+    "answer": "till",
+    "meaning": "know the rules",
+    "category": "possession"
+  },
+  {
+    "sentence": "tycka ___ musiken",
+    "answer": "om",
+    "meaning": "like the music",
+    "category": "verbs"
+  },
+  {
+    "sentence": "vara beroende ___ stöd",
+    "answer": "av",
+    "meaning": "depend on support",
+    "category": "possession"
+  },
+  {
+    "sentence": "glädjas ___ framgången",
+    "answer": "åt",
+    "meaning": "rejoice at the success",
+    "category": "reasons"
+  },
+  {
+    "sentence": "ta itu ___ problemet",
+    "answer": "med",
+    "meaning": "address the problem",
+    "category": "means"
+  },
+  {
+    "sentence": "sätta ___ radion",
+    "answer": "på",
+    "meaning": "turn on the radio",
+    "category": "verbs"
+  },
+  {
+    "sentence": "hålla ___ förslaget",
+    "answer": "med",
+    "meaning": "agree with the proposal",
+    "category": "means"
+  },
+  {
+    "sentence": "anlita någon ___ arbetet",
+    "answer": "för",
+    "meaning": "hire someone for the work",
+    "category": "reasons"
+  },
+  {
+    "sentence": "underlätta ___ deltagarna",
+    "answer": "för",
+    "meaning": "facilitate for the participants",
+    "category": "reasons"
+  },
+  {
+    "sentence": "lita ___ dina vänner",
+    "answer": "på",
+    "meaning": "trust your friends",
+    "category": "verbs"
+  },
+  {
+    "sentence": "bero ___ varandra",
+    "answer": "på",
+    "meaning": "depend on each other",
+    "category": "verbs"
+  },
+  {
+    "sentence": "göra sig av ___ skräpet",
+    "answer": "med",
+    "meaning": "get rid of the trash",
+    "category": "means"
+  },
+  {
+    "sentence": "klaga ___ bullret",
+    "answer": "på",
+    "meaning": "complain about the noise",
+    "category": "verbs"
+  },
+  {
+    "sentence": "bli förtjust ___ sångaren",
+    "answer": "i",
+    "meaning": "be fond of the singer",
+    "category": "possession"
+  },
+  {
+    "sentence": "klara ___ uppgiften",
+    "answer": "av",
+    "meaning": "manage the task",
+    "category": "reasons"
+  },
+  {
+    "sentence": "misslyckas ___ försöket",
+    "answer": "med",
+    "meaning": "fail the attempt",
+    "category": "means"
+  },
+  {
+    "sentence": "byta ___ bilen",
+    "answer": "till",
+    "meaning": "change to another car",
+    "category": "directions"
+  },
+  {
+    "sentence": "sätta igång ___ arbetet",
+    "answer": "med",
+    "meaning": "start the work",
+    "category": "means"
+  },
+  {
+    "sentence": "bidra ___ projektet",
+    "answer": "till",
+    "meaning": "contribute to the project",
+    "category": "possession"
+  },
+  {
+    "sentence": "ta ansvar ___ något",
+    "answer": "för",
+    "meaning": "take responsibility for something",
+    "category": "reasons"
+  },
+  {
+    "sentence": "agera ___ situationen",
+    "answer": "i",
+    "meaning": "act in the situation",
+    "category": "places"
+  },
+  {
+    "sentence": "ta hänsyn ___ andra",
+    "answer": "till",
+    "meaning": "take others into account",
+    "category": "possession"
+  },
+  {
+    "sentence": "försöka ___ uppgiften",
+    "answer": "med",
+    "meaning": "attempt the task",
+    "category": "means"
+  },
+  {
+    "sentence": "ansvara ___ projektet",
+    "answer": "för",
+    "meaning": "be responsible for the project",
+    "category": "reasons"
+  },
+  {
+    "sentence": "samarbeta ___ kollegor",
+    "answer": "med",
+    "meaning": "collaborate with colleagues",
+    "category": "means"
+  },
+  {
+    "sentence": "föredra kaffe ___ te",
+    "answer": "framför",
+    "meaning": "prefer coffee to tea",
+    "category": "reasons"
+  },
+  {
+    "sentence": "känna sig nöjd ___ resultatet",
+    "answer": "med",
+    "meaning": "feel satisfied with the result",
+    "category": "means"
+  },
+  {
+    "sentence": "reagera ___ förändringen",
+    "answer": "på",
+    "meaning": "react to the change",
+    "category": "verbs"
+  },
+  {
+    "sentence": "vara van ___ rutinen",
+    "answer": "vid",
+    "meaning": "be used to the routine",
+    "category": "possession"
+  },
+  {
+    "sentence": "skynda ___ sig",
+    "answer": "på",
+    "meaning": "hurry up",
+    "category": "verbs"
+  },
+  {
+    "sentence": "sätta fokus ___ frågan",
+    "answer": "på",
+    "meaning": "set focus on the issue",
+    "category": "verbs"
+  },
+  {
+    "sentence": "komma ___ skada",
+    "answer": "till",
+    "meaning": "become injured",
+    "category": "possession"
+  },
+  {
+    "sentence": "lägga vikt ___ något",
+    "answer": "vid",
+    "meaning": "attach importance to something",
+    "category": "possession"
+  },
+  {
+    "sentence": "hålla med ___ förslaget",
+    "answer": "om",
+    "meaning": "agree with the proposal",
+    "category": "verbs"
+  },
+  {
+    "sentence": "göra skillnad ___ utsatta",
+    "answer": "för",
+    "meaning": "make a difference for those affected",
+    "category": "reasons"
+  },
+  {
+    "sentence": "resa ___ bil",
+    "answer": "med",
+    "meaning": "travel by car",
+    "category": "means"
+  },
+  {
+    "sentence": "skriva ___ penna",
+    "answer": "med",
+    "meaning": "write with a pen",
+    "category": "means"
+  },
+  {
+    "sentence": "prata ___ telefon",
+    "answer": "i",
+    "meaning": "talk on the phone",
+    "category": "means"
+  },
+  {
+    "sentence": "betala ___ kort",
+    "answer": "med",
+    "meaning": "pay by card",
+    "category": "means"
+  },
+  {
+    "sentence": "skicka brev ___ e-post",
+    "answer": "via",
+    "meaning": "send letter via email",
+    "category": "means"
+  },
+  {
+    "sentence": "gå ___ vägen",
+    "answer": "längs",
+    "meaning": "walk along the road",
+    "category": "places"
+  },
+  {
+    "sentence": "sitta ___ trappan",
+    "answer": "på",
+    "meaning": "sit on the stairs",
+    "category": "places"
+  },
+  {
+    "sentence": "hänga ___ väggen",
+    "answer": "på",
+    "meaning": "hang on the wall",
+    "category": "places"
+  },
+  {
+    "sentence": "ligga ___ backen",
+    "answer": "bakom",
+    "meaning": "lie behind the hill",
+    "category": "places"
+  },
+  {
+    "sentence": "staden ligger ___ kusten",
+    "answer": "vid",
+    "meaning": "the city is located by the coast",
+    "category": "places"
+  },
+  {
+    "sentence": "bo ___ landet",
+    "answer": "på",
+    "meaning": "live in the countryside",
+    "category": "places"
+  },
+  {
+    "sentence": "sträcka sig ___ horisonten",
+    "answer": "mot",
+    "meaning": "stretch towards the horizon",
+    "category": "directions"
+  },
+  {
+    "sentence": "flytta ___ Sverige",
+    "answer": "till",
+    "meaning": "move to Sweden",
+    "category": "directions"
+  },
+  {
+    "sentence": "återvända ___ hemmet",
+    "answer": "till",
+    "meaning": "return home",
+    "category": "directions"
+  },
+  {
+    "sentence": "komma ___ skolan",
+    "answer": "från",
+    "meaning": "come from school",
+    "category": "directions"
+  },
+  {
+    "sentence": "springa ___ målet",
+    "answer": "mot",
+    "meaning": "run towards the goal",
+    "category": "directions"
+  },
+  {
+    "sentence": "titta ___ stjärnorna",
+    "answer": "upp på",
+    "meaning": "look up at the stars",
+    "category": "compound"
+  },
+  {
+    "sentence": "titta ___ marken",
+    "answer": "ner på",
+    "meaning": "look down at the ground",
+    "category": "compound"
+  },
+  {
+    "sentence": "gå över ___ gatan",
+    "answer": "till",
+    "meaning": "cross over to the other side of the street",
+    "category": "directions"
+  },
+  {
+    "sentence": "springa ___ vinden",
+    "answer": "i",
+    "meaning": "run in the wind",
+    "category": "places"
+  },
+  {
+    "sentence": "solens upp ___ öster",
+    "answer": "i",
+    "meaning": "the sun rises in the east",
+    "category": "places"
+  },
+  {
+    "sentence": "kasta bollen ___ fönstret",
+    "answer": "genom",
+    "meaning": "throw the ball through the window",
+    "category": "places"
+  },
+  {
+    "sentence": "gå ___ dörren",
+    "answer": "genom",
+    "meaning": "go through the door",
+    "category": "places"
+  },
+  {
+    "sentence": "resa ___ jorden",
+    "answer": "runt",
+    "meaning": "travel around the world",
+    "category": "places"
+  },
+  {
+    "sentence": "promenera ___ staden",
+    "answer": "runt",
+    "meaning": "walk around the city",
+    "category": "places"
+  },
+  {
+    "sentence": "boken ligger ___ bordet",
+    "answer": "på",
+    "meaning": "the book is on the table",
+    "category": "places"
+  },
+  {
+    "sentence": "katten är ___ bordet",
+    "answer": "under",
+    "meaning": "the cat is under the table",
+    "category": "places"
+  },
+  {
+    "sentence": "fågeln sitter ___ trädet",
+    "answer": "i",
+    "meaning": "the bird is in the tree",
+    "category": "places"
+  },
+  {
+    "sentence": "bilarna står ___ huset",
+    "answer": "framför",
+    "meaning": "the cars are in front of the house",
+    "category": "places"
+  },
+  {
+    "sentence": "trädgården är ___ huset",
+    "answer": "bakom",
+    "meaning": "the garden is behind the house",
+    "category": "places"
+  },
+  {
+    "sentence": "stolen står ___ skrivbordet",
+    "answer": "vid",
+    "meaning": "the chair is by the desk",
+    "category": "places"
+  },
+  {
+    "sentence": "vägen går ___ skogen",
+    "answer": "genom",
+    "meaning": "the road goes through the forest",
+    "category": "places"
+  },
+  {
+    "sentence": "vi möttes ___ stationen",
+    "answer": "vid",
+    "meaning": "we met at the station",
+    "category": "places"
+  },
+  {
+    "sentence": "solen skiner ___ fönstret",
+    "answer": "genom",
+    "meaning": "the sun shines through the window",
+    "category": "places"
+  },
+  {
+    "sentence": "båten ligger ___ ön",
+    "answer": "vid",
+    "meaning": "the boat is by the island",
+    "category": "places"
+  },
+  {
+    "sentence": "staden ligger___ floden",
+    "answer": "vid",
+    "meaning": "the city is located by the river",
+    "category": "places"
+  },
+  {
+    "sentence": "sitta ___ bussen",
+    "answer": "på",
+    "meaning": "sit on the bus",
+    "category": "places"
+  },
+  {
+    "sentence": "res___ tåg",
+    "answer": "med",
+    "meaning": "travel by train",
+    "category": "means"
+  },
+  {
+    "sentence": "skicka paket___ post",
+    "answer": "med",
+    "meaning": "send parcel by post",
+    "category": "means"
+  },
+  {
+    "sentence": "fiska___ spö",
+    "answer": "med",
+    "meaning": "fish with a rod",
+    "category": "means"
+  },
+  {
+    "sentence": "äta ___ bestick",
+    "answer": "med",
+    "meaning": "eat with cutlery",
+    "category": "means"
+  },
+  {
+    "sentence": "skratta ___ skämtet",
+    "answer": "åt",
+    "meaning": "laugh at the joke",
+    "category": "verbs"
+  },
+  {
+    "sentence": "titta ___ programmet",
+    "answer": "på",
+    "meaning": "watch the program",
+    "category": "verbs"
+  },
+  {
+    "sentence": "längtan ___ hemmet",
+    "answer": "efter",
+    "meaning": "longing for home",
+    "category": "reasons"
+  },
+  {
+    "sentence": "behov___ hjälp",
+    "answer": "av",
+    "meaning": "need for help",
+    "category": "reasons"
+  },
+  {
+    "sentence": "sjukdom___ orsakad av stress",
+    "answer": "er",
+    "meaning": "illness caused by stress (arhaic)",
+    "category": "possession"
+  },
+  {
+    "sentence": "många pratar___ vädret",
+    "answer": "om",
+    "meaning": "many talk about the weather",
+    "category": "verbs"
+  },
+  {
+    "sentence": "tveka___ beslutet",
+    "answer": "inför",
+    "meaning": "hesitate before the decision",
+    "category": "verbs"
+  },
+  {
+    "sentence": "bestämd___ att göra det",
+    "answer": "på",
+    "meaning": "determined to do it",
+    "category": "verbs"
+  },
+  {
+    "sentence": "fokusera___ målet",
+    "answer": "på",
+    "meaning": "focus on the goal",
+    "category": "verbs"
+  },
+  {
+    "sentence": "baseras___ fakta",
+    "answer": "på",
+    "meaning": "be based on facts",
+    "category": "verbs"
+  },
+  {
+    "sentence": "samarbete___ grannar",
+    "answer": "mellan",
+    "meaning": "cooperation between neighbors",
+    "category": "directions"
+  },
+  {
+    "sentence": "skilja sig___ varann",
+    "answer": "från",
+    "meaning": "separate from each other",
+    "category": "directions"
+  }
+]

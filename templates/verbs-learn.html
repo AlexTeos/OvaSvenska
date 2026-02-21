@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Irregular Verbs — Learn</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            padding: 4px;
+            margin-bottom: 16px;
+        }
+        .tab-btn {
+            padding: 10px 12px;
+            border: 2px solid rgba(15,23,42,0.08);
+            background: linear-gradient(180deg, #fff, #fbfdff);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #4b5563;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+        }
+        .tab-btn:hover {
+            border-color: rgba(91,140,255,0.3);
+            transform: translateY(-1px);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #5b8cff, #7aa9ff);
+            color: #fff;
+            border-color: #5b8cff;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .verb-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+        .verb-table th {
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            padding: 10px 8px;
+            text-align: left;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 2px solid rgba(15,23,42,0.1);
+        }
+        .verb-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid rgba(15,23,42,0.06);
+            color: #334155;
+        }
+        .verb-table tr:hover td {
+            background: rgba(91,140,255,0.04);
+        }
+        .verb-table tr:last-child td {
+            border-bottom: none;
+        }
+        .pattern-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+        .verb-meaning {
+            color: #64748b;
+            font-size: 13px;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .tabs {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 4px;
+                padding: 4px;
+            }
+            .tab-btn {
+                padding: 8px 10px;
+                font-size: 15px;
+                border-radius: 6px;
+            }
+            .verb-table {
+                font-size: 13px;
+            }
+            .verb-table th, .verb-table td {
+                padding: 8px 6px;
+            }
+            .pattern-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+            <a href="/" style="text-decoration:none;color:#05323d;opacity:0.6;transition:opacity 0.2s;display:flex;align-items:center;gap:6px" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </a>
+            <h2>Irregular Verbs</h2>
+            <a href="/verbs" style="text-decoration:none;color:#5b8cff;font-size:14px;font-weight:600;opacity:0.8;transition:opacity 0.2s" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Practice →</a>
+        </div>
+
+        <div class="tabs" id="tabs"></div>
+        <div id="tabContents"></div>
+    </div>
+
+    <script>
+        const patterns = [
+            { id: 'i-a-u', name: 'i–a–u' },
+            { id: 'i-e-i', name: 'i–e–i' },
+            { id: 'o-o-o', name: 'o–o–o' },
+            { id: 'u-oe-u', name: 'u/y–ö–u' },
+            { id: 'a-o-a', name: 'a/å–o–a' },
+            { id: 'aa-aa', name: 'å–ä–å' },
+            { id: 'a-oe-a', name: 'a/å–ö–a' },
+            { id: 'a-aa-a', name: 'ä–å–ä' },
+            { id: 'special', name: 'Особые' }
+        ]
+
+        let verbs = []
+
+        function createTabs() {
+            const tabsContainer = document.getElementById('tabs')
+            const contentsContainer = document.getElementById('tabContents')
+
+            patterns.forEach((pattern, index) => {
+                // Create tab button
+                const tabBtn = document.createElement('button')
+                tabBtn.className = 'tab-btn' + (index === 0 ? ' active' : '')
+                tabBtn.textContent = pattern.name
+                tabBtn.addEventListener('click', () => switchTab(index))
+                tabsContainer.appendChild(tabBtn)
+
+                // Create tab content
+                const content = document.createElement('div')
+                content.className = 'tab-content' + (index === 0 ? ' active' : '')
+                content.id = 'tab-' + index
+
+                const patternVerbs = verbs.filter(v => v.pattern === pattern.id)
+
+                if (patternVerbs.length === 0) {
+                    content.innerHTML = '<div class="empty-state">No verbs in this category</div>'
+                } else {
+                    content.innerHTML = `
+                        <table class="verb-table">
+                            <thead>
+                                <tr>
+                                    <th>Infinitive</th>
+                                    <th>Present</th>
+                                    <th>Past</th>
+                                    <th>Supine</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${patternVerbs.map(verb => `
+                                    <tr>
+                                        <td><strong>${verb.infinitive}</strong></td>
+                                        <td>${verb.present}</td>
+                                        <td>${verb.past}</td>
+                                        <td>${verb.supine || '—'}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `
+                }
+                contentsContainer.appendChild(content)
+            })
+        }
+
+        function switchTab(index) {
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index)
+            })
+            document.querySelectorAll('.tab-content').forEach((content, i) => {
+                content.classList.toggle('active', i === index)
+            })
+        }
+
+        // Load verbs and create tabs
+        fetch('/data/verbs.json')
+            .then(r => { if(!r.ok) throw new Error('network'); return r.json() })
+            .then(data => {
+                verbs = data
+                createTabs()
+            })
+            .catch(err => {
+                console.error('Failed to load data/verbs.json', err)
+                document.getElementById('tabContents').innerHTML = '<div class="empty-state">Failed to load verbs data</div>'
+            })
+    </script>
+</body>
+</html>

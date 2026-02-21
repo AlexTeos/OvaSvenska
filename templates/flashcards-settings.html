@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Flashcard Settings</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        .settings-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .setting-group {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 2px solid rgba(15,23,42,0.08);
+        }
+
+        .setting-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .setting-description {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .radio-label:hover {
+            background: #f1f5f9;
+        }
+
+        .radio-label.selected {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-color: #667eea;
+        }
+
+        .radio-label input {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .radio-text {
+            flex: 1;
+        }
+
+        .radio-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .radio-desc {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .btn-save {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-save:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .danger-zone {
+            background: linear-gradient(135deg, #fecaca, #fca5a5);
+            border-color: #ef4444;
+        }
+
+        .danger-zone .setting-title {
+            color: #b91c1c;
+        }
+
+        .btn-reset {
+            width: 100%;
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-reset:hover {
+            background: #b91c1c;
+            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.3);
+        }
+
+        .confirm-dialog {
+            display: none;
+            background: #fef2f2;
+            border: 2px solid #dc2626;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .confirm-dialog.show {
+            display: block;
+        }
+
+        .confirm-text {
+            font-size: 14px;
+            color: #b91c1c;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .confirm-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-confirm {
+            flex: 1;
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background: white;
+            color: #b91c1c;
+            border: 2px solid #dc2626;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .settings-container {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+            <a href="/flashcards" style="text-decoration:none;color:#05323d;opacity:0.6;transition:opacity 0.2s;display:flex;align-items:center;gap:6px" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                </svg>
+            </a>
+            <h2>Settings</h2>
+            <div style="width:20px"></div>
+        </div>
+
+        <div class="settings-container">
+            <!-- Flashcard Mode -->
+            <div class="setting-group">
+                <div class="setting-title">Card Mode</div>
+                <div class="setting-description">
+                    Choose what to show first on the card
+                </div>
+                <div class="radio-group">
+                    <label class="radio-label" id="label-translation-first">
+                        <input type="radio" name="mode" value="translation_first">
+                        <div class="radio-text">
+                            <div class="radio-title">Translation first</div>
+                            <div class="radio-desc">Show "house" → then "hus"</div>
+                        </div>
+                    </label>
+                    <label class="radio-label" id="label-word-first">
+                        <input type="radio" name="mode" value="word_first" checked>
+                        <div class="radio-text">
+                            <div class="radio-title">Word first</div>
+                            <div class="radio-desc">Show "hus" → then "house"</div>
+                        </div>
+                    </label>
+                </div>
+                <button class="btn-save" onclick="saveMode()">Save</button>
+            </div>
+
+            <!-- Reset Progress -->
+            <div class="setting-group danger-zone">
+                <div class="setting-title">Reset Progress</div>
+                <div class="setting-description">
+                    This will delete all your learning progress. All cards will become new again.
+                </div>
+                <button class="btn-reset" onclick="showConfirm()">Reset all progress</button>
+                <div class="confirm-dialog" id="confirmDialog">
+                    <div class="confirm-text">Are you sure? This action cannot be undone!</div>
+                    <div class="confirm-buttons">
+                        <button class="btn-confirm" onclick="resetProgress()">Yes, reset</button>
+                        <button class="btn-cancel" onclick="hideConfirm()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        let currentUserId = null;
+        let currentMode = 'word_first';
+
+        // Load user ID from localStorage
+        const savedUserId = localStorage.getItem('telegram_user_id');
+        if (savedUserId) {
+            currentUserId = parseInt(savedUserId);
+        }
+
+        function updateRadioSelection(mode) {
+            document.querySelectorAll('.radio-label').forEach(label => {
+                label.classList.remove('selected');
+            });
+            const selectedLabel = document.getElementById(`label-${mode}`);
+            if (selectedLabel) {
+                selectedLabel.classList.add('selected');
+            }
+        }
+
+        function loadCurrentMode() {
+            if (!currentUserId) return;
+
+            fetch('/api/user', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: currentUserId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.flashcard_mode) {
+                    currentMode = data.flashcard_mode;
+                    document.querySelector(`input[name="mode"][value="${currentMode}"]`).checked = true;
+                    updateRadioSelection(currentMode);
+                }
+            })
+            .catch(err => console.error('Error loading mode:', err));
+        }
+
+        function saveMode() {
+            const selectedMode = document.querySelector('input[name="mode"]:checked').value;
+
+            fetch('/api/settings/flashcard-mode', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    user_id: currentUserId,
+                    mode: selectedMode
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                try {
+                    tg.HapticFeedback.notificationOccurred('success');
+                } catch (e) {}
+                alert('Mode saved!');
+                currentMode = data.mode;
+                // Save to localStorage so flashcards page can read it
+                localStorage.setItem('flashcard_mode', data.mode);
+            })
+            .catch(err => {
+                console.error('Error saving mode:', err);
+                alert('Error saving mode');
+            });
+        }
+
+        function showConfirm() {
+            document.getElementById('confirmDialog').classList.add('show');
+        }
+
+        function hideConfirm() {
+            document.getElementById('confirmDialog').classList.remove('show');
+        }
+
+        function resetProgress() {
+            fetch('/api/settings/reset-progress', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    user_id: currentUserId,
+                    confirm: true
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                tg.HapticFeedback.notificationOccurred('success');
+                alert('Progress reset!');
+                hideConfirm();
+            })
+            .catch(err => {
+                console.error('Error resetting progress:', err);
+                alert('Error resetting progress');
+            });
+        }
+
+        // Update selection when radio changes
+        document.querySelectorAll('input[name="mode"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                updateRadioSelection(e.target.value);
+            });
+        });
+
+        // Load current mode on page load
+        loadCurrentMode();
+    </script>
+</body>
+</html>

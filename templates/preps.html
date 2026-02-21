@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preposition collocations — practice</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+            <a id="p-backHomeBtn" href="/" style="text-decoration:none;color:#05323d;opacity:0.6;transition:opacity 0.2s;display:flex;align-items:center;gap:6px" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </a>
+            <h2>Prepositions</h2>
+            <div></div>
+        </div>
+
+        <div id="p-category-selector" class="category-selector" style="margin-top: 1.5rem;">
+            <div class="category-label">Select a category</div>
+            <div class="category-grid">
+                <label class="category-card">
+                    <input type="radio" name="p-category" value="all">
+                    <div class="category-content">
+                        <div class="category-icon">📚</div>
+                        <div class="category-name">All</div>
+                    </div>
+                </label>
+                <label class="category-card">
+                    <input type="radio" name="p-category" value="places">
+                    <div class="category-content">
+                        <div class="category-icon">📍</div>
+                        <div class="category-name">Places</div>
+                        <div class="category-preps">i, på, under, över</div>
+                    </div>
+                </label>
+                <label class="category-card">
+                    <input type="radio" name="p-category" value="directions">
+                    <div class="category-content">
+                        <div class="category-icon">➡️</div>
+                        <div class="category-name">Directions / Movement</div>
+                        <div class="category-preps">till, från, mot</div>
+                    </div>
+                </label>
+                <label class="category-card">
+                    <input type="radio" name="p-category" value="time">
+                    <div class="category-content">
+                        <div class="category-icon">⏰</div>
+                        <div class="category-name">Time</div>
+                        <div class="category-preps">i, på, under, efter</div>
+                    </div>
+                </label>
+                <label class="category-card">
+                    <input type="radio" name="p-category" value="reasons">
+                    <div class="category-content">
+                        <div class="category-icon">💡</div>
+                        <div class="category-name">Reasons / Goals</div>
+                        <div class="category-preps">för, av, på grund av</div>
+                    </div>
+                </label>
+                <label class="category-card">
+                    <input type="radio" name="p-category" value="means">
+                    <div class="category-content">
+                        <div class="category-icon">🔧</div>
+                        <div class="category-name">Means / Method</div>
+                        <div class="category-preps">med, utan, genom</div>
+                    </div>
+                </label>
+                <label class="category-card">
+                    <input type="radio" name="p-category" value="possession">
+                    <div class="category-content">
+                        <div class="category-icon">👥</div>
+                        <div class="category-name">Possession / Relations</div>
+                        <div class="category-preps">av, till, hos</div>
+                    </div>
+                </label>
+                <label class="category-card">
+                    <input type="radio" name="p-category" value="compound">
+                    <div class="category-content">
+                        <div class="category-icon">🔗</div>
+                        <div class="category-name">Compound</div>
+                        <div class="category-preps">i stället för, med hjälp av</div>
+                    </div>
+                </label>
+                <label class="category-card">
+                    <input type="radio" name="p-category" value="verbs">
+                    <div class="category-content">
+                        <div class="category-icon">📝</div>
+                        <div class="category-name">Verb Collocations</div>
+                        <div class="category-preps">lita på, rädd för</div>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <div id="controls" class="controls-row" style="margin-top: 1.5rem;">
+            <button id="pretry" class="btn-retry" style="display:none;">Retry</button>
+        </div>
+
+        <div id="p-quiz" style="margin-top:18px">
+
+            <div id="p-card" style="display:none;margin-top:12px">
+                <div style="margin-top:12px;width:100%">
+                    <div id="pscore" class="noun-practice-score" style="width:100%;background:transparent;padding:0;box-shadow:none">
+                        <div style="width:100%;position:relative;height:32px;background:#e5e7eb;border-radius:8px;overflow:hidden">
+                            <div id="p-progressBar" style="height:100%;background:#5b8cff;transition:width 0.3s ease"></div>
+                            <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#374151;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none">🎯 <span id="p-scoreText">Score: 0</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="inf-meaning" style="margin-bottom:12px;text-align:left">
+                    <div class="inf-pair"><div id="psentence" style="font-size:22px;font-weight:700"></div><div id="pmeaning" class="meaning" style="margin-top:6px"></div></div>
+                </div>
+
+                <div id="p-options" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+
+                <div style="margin-top:10px"><span id="presult"></span></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+let preps = {}
+fetch('/data/preps.json').then(r=>r.json()).then(d=>preps=d).catch(()=>{preps={}})
+const pretry = document.getElementById('pretry')
+const pcard = document.getElementById('p-card')
+const psentence = document.getElementById('psentence')
+const pmeaning = document.getElementById('pmeaning')
+const poptions = document.getElementById('p-options')
+const presult = document.getElementById('presult')
+const pscore = document.getElementById('pscore')
+const pScoreText = document.getElementById('p-scoreText')
+const pprogressBar = document.getElementById('p-progressBar')
+const pbackHomeBtn = document.getElementById('p-backHomeBtn')
+const pCategorySelector = document.getElementById('p-category-selector')
+
+let pPool = []
+let pUsedIndices = new Set() // Track used indices to avoid repeats
+let pCurrent = null
+let pAttempts = 0
+let pScore = 0
+
+function updatePScore() {
+    const total = pPool.length
+    const pct = total > 0 ? Math.round((pAttempts / total) * 100) : 0
+    pScoreText.textContent = `Score: ${pScore} / ${total}`
+    pprogressBar.style.width = pct + '%'
+}
+
+const categoryPrepositions = {
+    'all': null, // all prepositions
+    'places': ['i', 'på', 'under', 'över'],
+    'directions': ['till', 'från', 'mot'],
+    'time': ['i', 'på', 'under', 'efter'],
+    'reasons': ['för', 'av', 'på grund av'],
+    'means': ['med', 'utan', 'genom'],
+    'possession': ['av', 'till', 'hos'],
+    'compound': ['i stället för', 'med hjälp av'],
+    'verbs': ['på', 'för'] // for verb collocations like lita på, rädd för
+}
+
+function getSelectedCategoryPool() {
+    const selectedCategory = document.querySelector('input[name="p-category"]:checked').value
+    // preps is now a flat array, not an object
+    const allItems = Array.isArray(preps) ? preps : Object.values(preps).flat()
+    
+    if (selectedCategory === 'all') {
+        return allItems
+    }
+    
+    // Filter by category field in JSON data
+    const itemsWithCategory = allItems.filter(item => {
+        return item.category === selectedCategory
+    })
+    
+    // If we have items with category field, use them
+    if (itemsWithCategory.length > 0) {
+        return itemsWithCategory
+    }
+    
+    // Fallback: filter by prepositions (for backward compatibility with old data)
+    const allowedPreps = categoryPrepositions[selectedCategory]
+    if (!allowedPreps) {
+        return []
+    }
+    
+    return allItems.filter(item => {
+        const answer = item.answer.toLowerCase()
+        const sentence = item.sentence.toLowerCase()
+        
+        // For compound prepositions check exact match
+        if (selectedCategory === 'compound') {
+            return allowedPreps.some(prep => answer === prep.toLowerCase())
+        }
+        
+        // For verb collocations check for characteristic verbs/adjectives with prepositions
+        if (selectedCategory === 'verbs') {
+            const verbPatterns = [
+                { verb: 'lita', prep: 'på' },
+                { verb: 'rädd', prep: 'för' },
+                { verb: 'tänka', prep: 'på' },
+                { verb: 'vänta', prep: 'på' },
+                { verb: 'bero', prep: 'på' },
+                { verb: 'förlita', prep: 'på' },
+                { verb: 'tacka', prep: 'för' },
+                { verb: 'bry', prep: 'sig' },
+                { verb: 'bekymra', prep: 'sig' }
+            ]
+            return verbPatterns.some(pattern => 
+                sentence.includes(pattern.verb) && answer === pattern.prep
+            ) || allowedPreps.some(prep => 
+                answer === prep && (sentence.includes('lita') || sentence.includes('rädd') || 
+                sentence.includes('förlita') || sentence.includes('tacka'))
+            )
+        }
+        
+        // For other categories check exact match
+        return allowedPreps.some(prep => answer === prep.toLowerCase())
+    })
+}
+
+function startExercise() {
+    pPool = getSelectedCategoryPool()
+    if(!pPool.length){return}
+    pAttempts = 0; pScore = 0
+    pUsedIndices.clear() // Reset used indices
+    updatePScore()
+    // Change icon to back arrow (pointing left)
+    pbackHomeBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`
+    pbackHomeBtn.setAttribute('href', '#')
+    pbackHomeBtn.onclick = (e) => {
+        e.preventDefault()
+        returnToCategorySelection()
+        return false
+    }
+    pcard.style.display = 'block'
+    pCategorySelector.style.display = 'none'
+    pCategorySelector.querySelectorAll('input').forEach(i => {
+        i.disabled = true
+        i.closest('.category-card').style.pointerEvents = 'none'
+    })
+    pickPrep()
+}
+
+function returnToCategorySelection() {
+    pcard.style.display = 'none'
+    presult.innerHTML = ''
+    pScore = 0
+    pAttempts = 0
+    pPool = []
+    pUsedIndices.clear()
+    pCategorySelector.style.display = ''
+    pCategorySelector.querySelectorAll('input').forEach(i => {
+        i.disabled = false
+        i.checked = false
+        i.closest('.category-card').style.pointerEvents = ''
+    })
+    // Restore home icon
+    pbackHomeBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>`
+    pbackHomeBtn.setAttribute('href', '/')
+    pbackHomeBtn.onclick = null
+}
+
+// Add event listeners to radio buttons
+document.querySelectorAll('input[name="p-category"]').forEach(radio => {
+    radio.addEventListener('change', (e) => {
+        startExercise()
+    })
+})
+
+// Add click handlers to category cards for checked radios
+pCategorySelector.querySelectorAll('.category-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+        const radio = card.querySelector('input[type="radio"]')
+        if(radio) {
+            startExercise()
+        }
+    })
+})
+
+pretry.addEventListener('click', ()=>{
+    pPool = getSelectedCategoryPool()
+    pScore = 0; pAttempts = 0
+    pUsedIndices.clear() // Reset used indices
+    updatePScore()
+    pretry.style.display = 'none'
+    pcard.style.display = 'block'
+    pickPrep()
+})
+
+    // All Swedish prepositions for generating random options
+    const allPrepositions = [
+        'i', 'på', 'till', 'från', 'av', 'för', 'med', 'utan', 'om', 'under', 
+        'över', 'vid', 'mot', 'efter', 'genom', 'hos', 'bredvid', 'emot', 'sedan',
+        'fram till', 'tills', 'före', 'runt', 'mitt i', 'åt', 'framför',
+        'i stället för', 'med hjälp av', 'på grund av'
+    ]
+
+    function generateOptions(correctAnswer) {
+        // Start with the correct answer
+        const options = [correctAnswer]
+        
+        // Get 3 random wrong options
+        const wrongOptions = allPrepositions.filter(p => p !== correctAnswer)
+        while (options.length < 4 && wrongOptions.length > 0) {
+            const randomIdx = Math.floor(Math.random() * wrongOptions.length)
+            const randomPrep = wrongOptions.splice(randomIdx, 1)[0]
+            if (!options.includes(randomPrep)) {
+                options.push(randomPrep)
+            }
+        }
+        
+        // Shuffle options
+        return options.sort(() => Math.random() - 0.5)
+    }
+
+    function pickPrep(){
+    presult.textContent = ''
+    poptions.innerHTML = ''
+    
+    // If all items have been used, reset the set
+    if (pUsedIndices.size >= pPool.length) {
+        pUsedIndices.clear()
+    }
+    
+    // Find an unused index
+    let idx
+    do {
+        idx = Math.floor(Math.random()*pPool.length)
+    } while (pUsedIndices.has(idx))
+    
+    pUsedIndices.add(idx) // Mark as used
+    pCurrent = pPool[idx]
+    // render sentence with a blank span we can fill later
+    psentence.innerHTML = pCurrent.sentence.replace('___','<span id="p-blank" class="blank">_____</span>')
+    pmeaning.textContent = pCurrent.meaning || ''
+    
+    // Generate random options (or use existing if available for backward compatibility)
+    const opts = pCurrent.options ? 
+        pCurrent.options.slice().sort(()=>Math.random()-0.5) : 
+        generateOptions(pCurrent.answer)
+    
+    opts.forEach(o=>{
+        const btn = document.createElement('button')
+        btn.textContent = o
+        btn.className = 'choice-btn'
+        btn.style.padding='8px 12px'
+        btn.style.borderRadius='10px'
+        btn.style.fontWeight='700'
+        btn.addEventListener('click', ()=>{ selectOption(o, btn) })
+        poptions.appendChild(btn)
+    })
+}
+
+    function selectOption(choice, btn){
+    // highlight chosen option and the correct one
+    const buttons = Array.from(poptions.querySelectorAll('button'))
+    // disable all buttons to prevent multiple clicks
+    buttons.forEach(b=>b.disabled = true)
+    const correctBtn = buttons.find(b=>b.textContent === pCurrent.answer)
+
+    // Update the blank in the sentence with the correct answer
+    const blank = document.getElementById('p-blank')
+    if(blank) {
+        blank.textContent = pCurrent.answer
+        if(btn.textContent === pCurrent.answer){
+            blank.classList.add('ok')
+        } else {
+            blank.classList.add('bad')
+        }
+    }
+
+    if(btn.textContent === pCurrent.answer){
+        btn.classList.add('ok')
+        if(correctBtn && correctBtn !== btn) correctBtn.classList.add('ok')
+        pAttempts += 1; pScore += 1
+    } else {
+        btn.classList.add('bad')
+        if(correctBtn) correctBtn.classList.add('ok')
+        pAttempts += 1
+    }
+    updatePScore()
+    if(pAttempts >= pPool.length){
+        pcard.style.display = 'none'
+        pretry.style.display = 'inline-block'
+    } else {
+        setTimeout(pickPrep, 1500)
+    }
+}
+</script>
+</body>
+</html>

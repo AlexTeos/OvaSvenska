@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swedish Practice — Exercises</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 140px);
+            gap: 8px;
+            margin-top: 16px;
+            justify-content: center;
+        }
+        .exercise-card {
+            text-decoration: none;
+            display: block;
+            background: linear-gradient(180deg, #fff, #fbfdff);
+            border: 2px solid rgba(15,23,42,0.08);
+            border-radius: 10px;
+            padding: 10px 8px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .exercise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--card-accent, #5b8cff), var(--card-accent2, #7aa9ff));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .exercise-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(91,140,255,0.3);
+            box-shadow: 0 8px 24px rgba(91,140,255,0.12);
+        }
+        .exercise-card:hover::before {
+            opacity: 1;
+        }
+        .exercise-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+            display: block;
+            line-height: 1;
+        }
+        .exercise-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 2px;
+            line-height: 1.1;
+        }
+        .exercise-desc {
+            font-size: 8px;
+            font-weight: 500;
+            color: var(--muted);
+            line-height: 1.1;
+        }
+        .exercise-number {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--card-accent, #5b8cff), var(--card-accent2, #7aa9ff));
+            color: #fff;
+            font-size: 8px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.9;
+        }
+        .card-1 { --card-accent: #5b8cff; --card-accent2: #7aa9ff; }
+        .card-2 { --card-accent: #10b981; --card-accent2: #34d399; }
+        .card-3 { --card-accent: #f59e0b; --card-accent2: #f97316; }
+        .card-4 { --card-accent: #8b5cf6; --card-accent2: #a78bfa; }
+
+        @media (max-width: 600px) {
+            .exercise-grid {
+                grid-template-columns: repeat(2, 140px);
+                gap: 12px;
+            }
+            .exercise-card {
+                padding: 20px 16px;
+            }
+            .exercise-icon {
+                font-size: 40px;
+            }
+            .exercise-title {
+                font-size: 16px;
+            }
+            .exercise-desc {
+                font-size: 13px;
+            }
+            .exercise-number {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+                top: 12px;
+                right: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card" style="text-align:center;padding:20px;margin:0 auto">
+        <h2 style="font-size:28px;margin-bottom:8px">Swedish Practice</h2>
+        <p class="subtitle">Simple interactive exercises for learning Swedish</p>
+
+        <div class="exercise-grid">
+            <a href="/verbs-learn" class="exercise-card card-1">
+                <div class="exercise-number">1a</div>
+                <span class="exercise-icon">📖</span>
+                <div class="exercise-title">Verbs — Learn</div>
+                <div class="exercise-desc">Study verb forms</div>
+            </a>
+
+            <a href="/verbs" class="exercise-card card-1">
+                <div class="exercise-number">1b</div>
+                <span class="exercise-icon">📝</span>
+                <div class="exercise-title">Verbs — Practice</div>
+                <div class="exercise-desc">Write verb forms</div>
+            </a>
+
+            <a href="/nouns" class="exercise-card card-2">
+                <div class="exercise-number">2</div>
+                <span class="exercise-icon">✏️</span>
+                <div class="exercise-title">Noun Endings</div>
+                <div class="exercise-desc">Write noun endings</div>
+            </a>
+
+            <a href="/preps" class="exercise-card card-3">
+                <div class="exercise-number">3</div>
+                <span class="exercise-icon">🔗</span>
+                <div class="exercise-title">Prepositions</div>
+                <div class="exercise-desc">Fill in the preposition</div>
+            </a>
+
+            <a href="/pronouns" class="exercise-card card-4">
+                <div class="exercise-number">4</div>
+                <span class="exercise-icon">👤</span>
+                <div class="exercise-title">Pronouns</div>
+                <div class="exercise-desc">Fill in the pronoun</div>
+            </a>
+
+            <a href="/flashcards" class="exercise-card card-1">
+                <div class="exercise-number">5</div>
+                <span class="exercise-icon">🎴</span>
+                <div class="exercise-title">Flashcards</div>
+                <div class="exercise-desc">Review vocabulary</div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Telegram WebApp
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        // Save user ID to localStorage if available
+        const initData = tg.initDataUnsafe?.user;
+        if (initData) {
+            localStorage.setItem('telegram_user_id', initData.id);
+            console.log('Saved user ID from index.html:', initData.id);
+        }
+    </script>
+</body>
+</html>

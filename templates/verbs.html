@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Irregular verbs — practice</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+            <a id="backHomeBtn" href="/" style="text-decoration:none;color:#05323d;opacity:0.6;transition:opacity 0.2s;display:flex;align-items:center;gap:6px" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </a>
+            <h2>Irregular Verbs</h2>
+            <a href="/verbs-learn" style="text-decoration:none;color:#5b8cff;font-size:14px;font-weight:600;opacity:0.8;transition:opacity 0.2s" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Learn →</a>
+        </div>
+
+        <div class="level-selector" id="levelSelector">
+            <div class="level-label">Select difficulty level</div>
+            <div class="level-grid">
+                <label class="level-card">
+                    <input type="radio" name="vlevel" value="1">
+                    <div class="level-content">
+                        <div class="level-number">1</div>
+                        <div class="level-desc">Most frequent</div>
+                    </div>
+                </label>
+                <label class="level-card">
+                    <input type="radio" name="vlevel" value="2">
+                    <div class="level-content">
+                        <div class="level-number">2</div>
+                        <div class="level-desc">Medium</div>
+                    </div>
+                </label>
+                <label class="level-card">
+                    <input type="radio" name="vlevel" value="3">
+                    <div class="level-content">
+                        <div class="level-number">3</div>
+                        <div class="level-desc">Less frequent</div>
+                    </div>
+                </label>
+            </div>
+        </div>
+        <div class="controls-row" style="margin-top:12px">
+            <button id="retry" class="btn-retry" style="display:none">Retry</button>
+        </div>
+
+        <div id="quiz" aria-live="polite">
+            <div class="meta">
+                <div id="info" class="subtitle" style="display:none">Select a level to start.</div>
+                <div id="score" class="noun-practice-score" style="display:none;width:100%;background:transparent;padding:0;box-shadow:none">
+                    <div class="progress-wrap" style="width:100%;position:relative;height:32px;background:#e5e7eb;border-radius:8px;overflow:hidden">
+                        <div id="progressBar" class="progress-bar" style="height:100%;background:#5b8cff;transition:width 0.3s ease"></div>
+                        <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#374151;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none">🎯 <span id="scoreText">Score: 0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="card" style="display:none">
+                <div id="inf-meaning" class="inf-meaning" style="margin-bottom:6px">
+                    <div class="inf-pair">
+                        <span id="infinitive" class="infinitive"></span>
+                        <span id="meaning" class="meaning"></span>
+                        <span id="hintResult" style="margin-left:8px;font-size:13px;color:#f59e0b;font-weight:500"></span>
+                    </div>
+                </div>
+                <div class="verb-grid">
+                    <div>Present: <span id="presentVal"></span></div>
+                    <div>Past: <span id="pastVal"></span></div>
+                    <div>Supine: <span id="supineVal"></span></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap">
+                    <button id="hintBtn" style="min-width:56px;padding:10px 14px;border-radius:10px;background:#f59e0b;color:#fff;border:none;transition:opacity 0.2s">Hint</button>
+                    <button id="showBtn" style="padding:10px 14px;border-radius:10px">Show</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+                    <button id="correctBtn" style="display:none;padding:10px 14px;border-radius:10px;background:#10b981;color:#fff;border:none">Correct</button>
+                    <button id="wrongBtn" style="display:none;padding:10px 14px;border-radius:10px;background:#ef4444;color:#fff;border:none">Incorrect</button>
+                </div>
+                <div style="margin-top:8px">
+                    <span id="result" style="margin-left:0"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function norm(s){return (s||'').toString().trim().toLowerCase()}
+
+    // Load verbs from external JSON only
+    let verbs = []
+    fetch('/data/verbs.json').then(r=>{ if(!r.ok) throw new Error('network'); return r.json() }).then(data=>{ verbs = data }).catch(err=>{ console.error('Failed to load data/verbs.json', err); verbs = [] })
+
+    const levelSelector = document.getElementById('levelSelector')
+    const backHomeBtn = document.getElementById('backHomeBtn')
+    const info = document.getElementById('info')
+    const card = document.getElementById('card')
+    const scoreEl = document.getElementById('score')
+    const scoreText = document.getElementById('scoreText')
+    const progressBar = document.getElementById('progressBar')
+    const result = document.getElementById('result')
+    const retryBtn = document.getElementById('retry')
+
+    let pool = []
+    let current = null
+    let score = 0
+    let attempts = 0
+    let correctCount = 0
+    let currentLevel = null
+
+    function updateScore() {
+        const total = pool.length + attempts
+        const pct = total > 0 ? Math.round((attempts / total) * 100) : 0
+        scoreText.textContent = `Score: ${score} / ${total}`
+        progressBar.style.width = pct + '%'
+    }
+
+    function startLevel(lvl) {
+        currentLevel = lvl
+        // include current and all easier levels
+        pool = verbs.filter(v=>v.level<=lvl)
+        if(!pool.length){return}
+        score = 0
+        attempts = 0
+        correctCount = 0
+        scoreEl.style.display = 'block'
+        // Change icon to back arrow (pointing left)
+        backHomeBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`
+        backHomeBtn.setAttribute('href', '#')
+        backHomeBtn.onclick = (e) => {
+            e.preventDefault()
+            returnToLevelSelection()
+            return false
+        }
+        levelSelector.style.display = 'none'
+        card.style.display='block'
+        updateScore()
+        pickVerb()
+    }
+
+    function returnToLevelSelection() {
+        levelSelector.style.display = ''
+        card.style.display = 'none'
+        scoreEl.style.display = 'none'
+        result.innerHTML = ''
+        retryBtn.style.display = 'none'
+        score = 0
+        attempts = 0
+        correctCount = 0
+        // Uncheck all radios
+        document.querySelectorAll('input[name="vlevel"]').forEach(r => r.checked = false)
+        // Restore home icon
+        backHomeBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>`
+        backHomeBtn.setAttribute('href', '/')
+        backHomeBtn.onclick = null
+    }
+
+    // Add event listeners to radio buttons
+    document.querySelectorAll('input[name="vlevel"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            startLevel(Number(e.target.value))
+        })
+    })
+
+    // Add click handlers to level cards for checked radios
+    document.querySelectorAll('label.level-card').forEach(label => {
+        label.addEventListener('click', (e) => {
+            const radio = label.querySelector('input[type="radio"]')
+            if(radio) {
+                startLevel(Number(radio.value))
+            }
+        })
+    })
+
+    const infinitive = document.getElementById('infinitive')
+    const meaning = document.getElementById('meaning')
+    const hintResult = document.getElementById('hintResult')
+    const presentVal = document.getElementById('presentVal')
+    const pastVal = document.getElementById('pastVal')
+    const supineVal = document.getElementById('supineVal')
+    const hintBtn = document.getElementById('hintBtn')
+    const showBtn = document.getElementById('showBtn')
+    const correctBtn = document.getElementById('correctBtn')
+    const wrongBtn = document.getElementById('wrongBtn')
+
+    retryBtn.addEventListener('click', ()=>{
+        if(!currentLevel) return
+        // restart the same level
+        const lvl = currentLevel
+        pool = verbs.filter(v=>v.level<=lvl)
+        score = 0; attempts = 0; correctCount = 0
+        retryBtn.style.display = 'none'
+        card.style.display = 'block'
+        updateScore()
+        pickVerb()
+    })
+
+    function pickVerb(){
+        result.textContent=''
+        hintResult.textContent = ''
+        hintBtn.textContent = 'Hint'
+        hintBtn.style.cursor = 'pointer'
+        // show the Show button and hide the mark buttons
+        hintBtn.style.display = 'inline-block'
+        hintBtn.disabled = false
+        hintBtn.style.opacity = '1'
+        showBtn.style.display = 'inline-block'
+        showBtn.disabled = false
+        correctBtn.style.display = 'none'
+        wrongBtn.style.display = 'none'
+
+        // check if pool is empty
+        if(pool.length === 0){
+            info.textContent = `All verbs completed! Final score: ${score} / ${attempts + correctCount}`
+            card.style.display = 'none'
+            retryBtn.style.display = 'inline-block'
+            changeBtn.style.display = 'inline-block'
+            return
+        }
+
+        const idx = Math.floor(Math.random()*pool.length)
+        current = pool[idx]
+        // remove used verb from pool
+        pool.splice(idx, 1)
+        infinitive.textContent = current.infinitive
+        meaning.textContent = current.meaning || ''
+        // clear any previous highlight
+        presentVal.textContent = '____'
+        pastVal.textContent = '____'
+        supineVal.textContent = '____'
+        // subtle entrance for card
+        card.animate([{opacity:0, transform:'translateY(6px)'},{opacity:1, transform:'translateY(0)'}],{duration:280,easing:'cubic-bezier(.2,.9,.2,1)'})
+    }
+
+    hintBtn.addEventListener('click', ()=>{
+        if(!current) return
+
+        function getFirstVowel(word) {
+            const vowels = ['a', 'o', 'u', 'å', 'e', 'i', 'y', 'ä', 'ö', 'é']
+            for (let char of word) {
+                if (vowels.includes(char.toLowerCase())) {
+                    return char.toLowerCase()
+                }
+            }
+            return '-'
+        }
+
+        const presVowel = getFirstVowel(current.present)
+        const pastVowel = getFirstVowel(current.past)
+        const supineVowel = getFirstVowel(current.supine)
+
+        hintBtn.textContent = `${presVowel}-${pastVowel}-${supineVowel}`
+        hintBtn.disabled = true
+        hintBtn.style.cursor = 'default'
+    })
+
+    showBtn.addEventListener('click', ()=>{
+        if(!current) return
+        // reveal all forms in place
+        presentVal.textContent = current.present
+        pastVal.textContent = current.past
+        supineVal.textContent = current.supine
+        // hide Show and show marking buttons
+        showBtn.style.display = 'none'
+        correctBtn.style.display = 'inline-block'
+        wrongBtn.style.display = 'inline-block'
+    })
+
+    correctBtn.addEventListener('click', ()=>{
+        if(!current) return
+        attempts += 1
+        correctCount += 1
+        score += 1
+        result.innerHTML = '<span class="result-badge ok">Marked correct</span>'
+        updateScore()
+        pickVerb()
+    })
+
+    wrongBtn.addEventListener('click', ()=>{
+        if(!current) return
+        attempts += 1
+        result.innerHTML = `<span class="result-badge bad">Marked incorrect — correct: ${current.present}, ${current.past}, ${current.supine}</span>`
+        updateScore()
+        pickVerb()
+    })
+    </script>
+</body>
+</html>
+```

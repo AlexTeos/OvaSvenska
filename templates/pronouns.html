@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pronouns — practice</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+            <a href="/" style="text-decoration:none;color:#05323d;opacity:0.6;transition:opacity 0.2s;display:flex;align-items:center;gap:6px" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </a>
+            <h2>Pronouns</h2>
+            <div></div>
+        </div>
+
+        <div class="controls-row" style="margin-top:12px">
+            <button id="pr-retry" class="btn-retry" style="display:none">Retry</button>
+        </div>
+
+        <div id="pr-quiz" aria-live="polite">
+            <div class="meta">
+                <div id="pr-info" class="subtitle" style="display:none">Total: <span id="pr-total">0</span></div>
+                <div id="pr-score" class="noun-practice-score" style="width:100%;background:transparent;padding:0;box-shadow:none">
+                    <div style="width:100%;position:relative;height:32px;background:#e5e7eb;border-radius:8px;overflow:hidden">
+                        <div id="pr-progressBar" style="height:100%;background:#5b8cff;transition:width 0.3s ease"></div>
+                        <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#374151;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none">🎯 <span id="pr-scoreText">Score: 0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pr-card" style="display:none">
+                <div id="pr-context" class="inf-meaning" style="margin-bottom:12px">
+                    <div class="inf-pair"><div id="pr-sentence" style="font-size:22px;font-weight:700;white-space:pre-line"></div><div id="pr-translation" class="meaning" style="margin-top:6px"></div></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                    <button id="pr-showBtn" style="padding:10px 14px;border-radius:10px">Show</button>
+                    <button id="pr-correctBtn" style="display:none;padding:10px 14px;border-radius:10px;background:#10b981;color:#fff;border:none">Correct</button>
+                    <button id="pr-wrongBtn" style="display:none;padding:10px 14px;border-radius:10px;background:#ef4444;color:#fff;border:none">Incorrect</button>
+                </div>
+                <div style="margin-top:8px"><span id="pr-result" style="margin-left:0"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // --- Pronoun exercise script ---
+    let pronouns = []
+    fetch('/data/pronouns.json').then(r=>{ if(!r.ok) throw new Error('network'); return r.json() }).then(data=>{ pronouns = data; init() }).catch(err=>{ console.error('Failed to load data/pronouns.json', err); pronouns = [] })
+
+    const prRetryBtn = document.getElementById('pr-retry')
+    const prInfo = document.getElementById('pr-info')
+    const prCard = document.getElementById('pr-card')
+    const prResult = document.getElementById('pr-result')
+    const prScoreEl = document.getElementById('pr-score')
+    const prScoreText = document.getElementById('pr-scoreText')
+    const prProgressBar = document.getElementById('pr-progressBar')
+    const prTotal = document.getElementById('pr-total')
+
+    let prPool = []
+    let prCurrent = null
+    let prAttempts = 0
+    let prScore = 0
+    let prRevealed = false
+
+    function updatePRScore() {
+        const total = prPool.length
+        const pct = total > 0 ? Math.round((prAttempts / total) * 100) : 0
+        prScoreText.textContent = `Score: ${prScore} / ${total}`
+        prProgressBar.style.width = pct + '%'
+    }
+
+    function init() {
+        prPool = [...pronouns]
+        if(!prPool.length){prInfo.textContent='No pronouns available.';return}
+        prTotal.textContent = prPool.length
+        prScore = 0
+        prAttempts = 0
+        updatePRScore()
+        prCard.style.display = 'block'
+        pickPronoun()
+    }
+
+    const prSentence = document.getElementById('pr-sentence')
+    const prTranslation = document.getElementById('pr-translation')
+    const prShowBtn = document.getElementById('pr-showBtn')
+    const prCorrectBtn = document.getElementById('pr-correctBtn')
+    const prWrongBtn = document.getElementById('pr-wrongBtn')
+
+    prRetryBtn.addEventListener('click', ()=>{
+        prPool = [...pronouns]
+        prScore = 0; prAttempts = 0
+        updatePRScore()
+        prInfo.textContent = `Total: ${prPool.length}`
+        prRetryBtn.style.display = 'none'
+        prCard.style.display = 'block'
+        pickPronoun()
+    })
+
+    function pickPronoun(){
+        prResult.textContent = ''
+        prShowBtn.style.display = 'inline-block'
+        prShowBtn.disabled = false
+        prCorrectBtn.style.display = 'none'
+        prWrongBtn.style.display = 'none'
+        const idx = Math.floor(Math.random()*prPool.length)
+        prCurrent = prPool[idx]
+        // Replace ___ with span element that has fixed width
+        prSentence.innerHTML = prCurrent.context.replace('___', '<span class="blank">_____</span>')
+        prTranslation.textContent = prCurrent.translation || ''
+        prRevealed = false
+    }
+
+    prShowBtn.addEventListener('click', ()=>{
+        if(!prCurrent || prRevealed) return
+        // Replace _____ with the answer in the sentence
+        prSentence.innerHTML = prCurrent.context.replace('___', `<span class="blank ok">${prCurrent.answer}</span>`)
+        prShowBtn.style.display = 'none'
+        prCorrectBtn.style.display = 'inline-block'
+        prWrongBtn.style.display = 'inline-block'
+        prRevealed = true
+    })
+
+    prCorrectBtn.addEventListener('click', ()=>{
+        if(!prCurrent) return
+        prAttempts += 1
+        prScore += 1
+        prResult.innerHTML = '<span class="result-badge ok">Marked correct</span>'
+        updatePRScore()
+        if(prAttempts >= prPool.length){
+            prInfo.textContent = `Finished — Score: ${prScore} / ${prPool.length}`
+            prCard.style.display = 'none'
+            prRetryBtn.style.display = 'inline-block'
+        } else {
+            pickPronoun()
+        }
+    })
+
+    prWrongBtn.addEventListener('click', ()=>{
+        if(!prCurrent) return
+        prAttempts += 1
+        // Ensure answer is revealed in the sentence
+        prSentence.innerHTML = prCurrent.context.replace('___', `<span class="blank ok">${prCurrent.answer}</span>`)
+        prShowBtn.style.display = 'none'
+        prCorrectBtn.style.display = 'inline-block'
+        prWrongBtn.style.display = 'inline-block'
+        prResult.innerHTML = `<span class="result-badge bad">Marked incorrect — correct: ${prCurrent.answer}</span>`
+        updatePRScore()
+        if(prAttempts >= prPool.length){
+            prInfo.textContent = `Finished — Score: ${prScore} / ${prPool.length}`
+            prCard.style.display = 'none'
+            prRetryBtn.style.display = 'inline-block'
+        } else {
+            pickPronoun()
+        }
+    })
+    </script>
+</body>
+</html>

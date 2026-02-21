@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Noun endings — practice</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+            <a href="/" style="text-decoration:none;color:#05323d;opacity:0.6;transition:opacity 0.2s;display:flex;align-items:center;gap:6px" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </a>
+            <h2>Noun Endings</h2>
+            <div></div>
+        </div>
+
+        <div id="n-quiz" aria-live="polite">
+            <div style="margin-top:12px;width:100%">
+                <div id="n-score" class="noun-practice-score" style="width:100%;background:transparent;padding:0;box-shadow:none">
+                    <div style="width:100%;position:relative;height:32px;background:#e5e7eb;border-radius:8px;overflow:hidden">
+                        <div id="n-progressBar" style="height:100%;background:#5b8cff;transition:width 0.3s ease"></div>
+                        <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#374151;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none">🎯 <span id="n-scoreText">Score: 0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="n-card" style="display:none">
+                <div id="n-inf-meaning" class="inf-meaning" style="margin-bottom:8px">
+                    <div class="inf-pair"><span id="n-noun" class="infinitive"></span></div>
+                    <div class="inf-pair"><span id="n-meaning" class="meaning"></span></div>
+                </div>
+                <div class="verb-grid">
+                    <div>Def. sing: <span id="defSg"></span></div>
+                    <div>InDef. pl: <span id="indefPl"></span></div>
+                    <div>Def. pl: <span id="defPl"></span></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap">
+                    <button id="n-hintBtn" style="padding:10px 14px;border-radius:10px;background:#f59e0b;color:#fff;border:none;transition:opacity 0.2s">Hint</button>
+                    <button id="n-showBtn" style="padding:10px 14px;border-radius:10px">Show</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+                    <button id="n-correctBtn" style="display:none;padding:10px 14px;border-radius:10px;background:#10b981;color:#fff;border:none">Correct</button>
+                    <button id="n-wrongBtn" style="display:none;padding:10px 14px;border-radius:10px;background:#ef4444;color:#fff;border:none">Incorrect</button>
+                </div>
+                <div style="margin-top:8px"><span id="n-result" style="margin-left:0"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // --- Noun exercise script ---
+    let nouns = []
+    fetch('/data/nouns.json').then(r=>{ if(!r.ok) throw new Error('network'); return r.json() }).then(data=>{ nouns = data; initNounPractice() }).catch(err=>{ console.error('Failed to load data/nouns.json', err); nouns = [] })
+
+    const nCard = document.getElementById('n-card')
+    const nResult = document.getElementById('n-result')
+    const nScoreEl = document.getElementById('n-score')
+    const nScoreText = document.getElementById('n-scoreText')
+    const nProgressBar = document.getElementById('n-progressBar')
+
+    let nPool = []
+    let nCurrent = null
+    let nRevealStep = 0 // 0: indef_sg, 1: def_sg, 2: indef_pl, 3: def_pl
+    let nScore = 0
+    let nAttempts = 0
+
+    function updateNScore() {
+        const total = nPool.length + nAttempts
+        const pct = total > 0 ? Math.round((nAttempts / total) * 100) : 0
+        nScoreText.textContent = `Score: ${nScore} / ${total}`
+        nProgressBar.style.width = pct + '%'
+    }
+
+    function initNounPractice() {
+        nPool = [...nouns]
+        if(!nPool.length){alert('No nouns available.');return}
+        nCard.style.display = 'block'
+        updateNScore()
+        pickNoun()
+    }
+
+    const nNoun = document.getElementById('n-noun')
+    const nMeaning = document.getElementById('n-meaning')
+    const defSg = document.getElementById('defSg')
+    const indefPl = document.getElementById('indefPl')
+    const defPl = document.getElementById('defPl')
+    const nHintBtn = document.getElementById('n-hintBtn')
+    const nShowBtn = document.getElementById('n-showBtn')
+    const nCorrectBtn = document.getElementById('n-correctBtn')
+    const nWrongBtn = document.getElementById('n-wrongBtn')
+
+    function pickNoun(){
+        nResult.textContent = ''
+        nHintBtn.style.display = 'inline-block'
+        nHintBtn.disabled = false
+        nHintBtn.style.opacity = '1'
+        nHintBtn.style.cursor = 'pointer'
+        nShowBtn.style.display = 'inline-block'
+        nShowBtn.disabled = false
+        nCorrectBtn.style.display = 'none'
+        nWrongBtn.style.display = 'none'
+        const idx = Math.floor(Math.random()*nPool.length)
+        nCurrent = nPool[idx]
+        nNoun.textContent = nCurrent.noun
+        nMeaning.textContent = nCurrent.meaning || ''
+        defSg.textContent = '____'
+        indefPl.textContent = '____'
+        defPl.textContent = '____'
+        nRevealStep = 0
+        nShowBtn.textContent = 'Show Def. sing'
+    }
+
+    nHintBtn.addEventListener('click', ()=>{
+        if(!nCurrent) return
+        nNoun.textContent = `${nCurrent.article} ${nCurrent.noun}`
+        nHintBtn.disabled = true
+        nHintBtn.style.opacity = '0.5'
+        nHintBtn.style.cursor = 'not-allowed'
+    })
+
+    nShowBtn.addEventListener('click', ()=>{
+        if(!nCurrent) return
+
+        switch(nRevealStep) {
+            case 0:
+                defSg.textContent = nCurrent.def_sg
+                nShowBtn.textContent = 'Show InDef. pl'
+                break
+            case 1:
+                indefPl.textContent = nCurrent.indef_pl
+                nShowBtn.textContent = 'Show Def. pl'
+                break
+            case 2:
+                defPl.textContent = nCurrent.def_pl
+                nShowBtn.style.display = 'none'
+                nCorrectBtn.style.display = 'inline-block'
+                nWrongBtn.style.display = 'inline-block'
+                break
+        }
+        nRevealStep++
+    })
+
+    nCorrectBtn.addEventListener('click', ()=>{
+        if(!nCurrent) return
+        nScore += 1
+        nAttempts += 1
+        updateNScore()
+        pickNoun()
+    })
+
+    nWrongBtn.addEventListener('click', ()=>{
+        if(!nCurrent) return
+        // Reveal all forms if incorrect
+        defSg.textContent = nCurrent.def_sg
+        indefPl.textContent = nCurrent.indef_pl
+        defPl.textContent = nCurrent.def_pl
+        nShowBtn.style.display = 'none'
+        nCorrectBtn.style.display = 'inline-block'
+        nWrongBtn.style.display = 'inline-block'
+        nResult.innerHTML = `<span class="result-badge bad">Marked incorrect — correct: ${nCurrent.def_sg}, ${nCurrent.def_pl}</span>`
+        nAttempts += 1
+        updateNScore()
+        pickNoun()
+    })
+    </script>
+</body>
+</html>

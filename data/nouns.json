@@ -1,0 +1,866 @@
+[
+  {
+    "noun": "barn",
+    "indef_sg": "barn",
+    "def_sg": "barnet",
+    "indef_pl": "barn",
+    "def_pl": "barnen",
+    "meaning": "child",
+    "article": "ett"
+  },
+  {
+    "noun": "år",
+    "indef_sg": "år",
+    "def_sg": "året",
+    "indef_pl": "år",
+    "def_pl": "åren",
+    "meaning": "year",
+    "article": "ett"
+  },
+  {
+    "noun": "kvinna",
+    "indef_sg": "kvinna",
+    "def_sg": "kvinnan",
+    "indef_pl": "kvinnor",
+    "def_pl": "kvinnorna",
+    "meaning": "woman",
+    "article": "en"
+  },
+  {
+    "noun": "man",
+    "indef_sg": "man",
+    "def_sg": "mannen",
+    "indef_pl": "män",
+    "def_pl": "männen",
+    "meaning": "man",
+    "article": "en"
+  },
+  {
+    "noun": "del",
+    "indef_sg": "del",
+    "def_sg": "delen",
+    "indef_pl": "delar",
+    "def_pl": "delarna",
+    "meaning": "part, share",
+    "article": "en"
+  },
+  {
+    "noun": "människa",
+    "indef_sg": "människa",
+    "def_sg": "människan",
+    "indef_pl": "människor",
+    "def_pl": "människorna",
+    "meaning": "human, person",
+    "article": "en"
+  },
+  {
+    "noun": "familj",
+    "indef_sg": "familj",
+    "def_sg": "familjen",
+    "indef_pl": "familjer",
+    "def_pl": "familjerna",
+    "meaning": "family",
+    "article": "en"
+  },
+  {
+    "noun": "fråga",
+    "indef_sg": "fråga",
+    "def_sg": "frågan",
+    "indef_pl": "frågor",
+    "def_pl": "frågorna",
+    "meaning": "question",
+    "article": "en"
+  },
+  {
+    "noun": "dag",
+    "indef_sg": "dag",
+    "def_sg": "dagens",
+    "indef_pl": "dagar",
+    "def_pl": "dagarna",
+    "meaning": "day",
+    "article": "en"
+  },
+  {
+    "noun": "land",
+    "indef_sg": "land",
+    "def_sg": "landet",
+    "indef_pl": "länder",
+    "def_pl": "länderna",
+    "meaning": "country, land",
+    "article": "ett"
+  },
+  {
+    "noun": "tid",
+    "indef_sg": "tid",
+    "def_sg": "tiden",
+    "indef_pl": "tider",
+    "def_pl": "tiderna",
+    "meaning": "time",
+    "article": "en"
+  },
+  {
+    "noun": "arbete",
+    "indef_sg": "arbete",
+    "def_sg": "arbetet",
+    "indef_pl": "arbeten",
+    "def_pl": "arbetena",
+    "meaning": "work",
+    "article": "ett"
+  },
+  {
+    "noun": "grupp",
+    "indef_sg": "grupp",
+    "def_sg": "gruppen",
+    "indef_pl": "grupper",
+    "def_pl": "grupperna",
+    "meaning": "group",
+    "article": "en"
+  },
+  {
+    "noun": "make",
+    "indef_sg": "make",
+    "def_sg": "maken",
+    "indef_pl": "makar",
+    "def_pl": "makarna",
+    "meaning": "husband, spouse",
+    "article": "en"
+  },
+  {
+    "noun": "uppgift",
+    "indef_sg": "uppgift",
+    "def_sg": "uppgiften",
+    "indef_pl": "uppgifter",
+    "def_pl": "uppgifterna",
+    "meaning": "task, assignment",
+    "article": "en"
+  },
+  {
+    "noun": "möjlighet",
+    "indef_sg": "möjlighet",
+    "def_sg": "möjligheten",
+    "indef_pl": "möjligheter",
+    "def_pl": "Möjligheterna",
+    "meaning": "possibility, opportunity",
+    "article": "en"
+  },
+  {
+    "noun": "person",
+    "indef_sg": "person",
+    "def_sg": "personen",
+    "indef_pl": "personer",
+    "def_pl": "personerna",
+    "meaning": "person",
+    "article": "en"
+  },
+  {
+    "noun": "inkomst",
+    "indef_sg": "inkomst",
+    "def_sg": "inkomsten",
+    "indef_pl": "inkomster",
+    "def_pl": "inkomsterna",
+    "meaning": "income",
+    "article": "en"
+  },
+  {
+    "noun": "form",
+    "indef_sg": "form",
+    "def_sg": "formen",
+    "indef_pl": "former",
+    "def_pl": "formerna",
+    "meaning": "form, shape",
+    "article": "en"
+  },
+  {
+    "noun": "stad",
+    "indef_sg": "stad",
+    "def_sg": "staden",
+    "indef_pl": "städer",
+    "def_pl": "städerna",
+    "meaning": "city, town",
+    "article": "en"
+  },
+  {
+    "noun": "skola",
+    "indef_sg": "skola",
+    "def_sg": "skolan",
+    "indef_pl": "skolor",
+    "def_pl": "skolorna",
+    "meaning": "school",
+    "article": "en"
+  },
+  {
+    "noun": "sida",
+    "indef_sg": "sida",
+    "def_sg": "sidan",
+    "indef_pl": "sidor",
+    "def_pl": "sidorna",
+    "meaning": "side, page",
+    "article": "en"
+  },
+  {
+    "noun": "bil",
+    "indef_sg": "bil",
+    "def_sg": "bilen",
+    "indef_pl": "bilar",
+    "def_pl": "bilarna",
+    "meaning": "car",
+    "article": "en"
+  },
+  {
+    "noun": "roll",
+    "indef_sg": "roll",
+    "def_sg": "rollen",
+    "indef_pl": "roller",
+    "def_pl": "rollerna",
+    "meaning": "role",
+    "article": "en"
+  },
+  {
+    "noun": "förhållande",
+    "indef_sg": "förhållande",
+    "def_sg": "förhållandet",
+    "indef_pl": "förhållanden",
+    "def_pl": "förhållandena",
+    "meaning": "relationship, condition",
+    "article": "ett"
+  },
+  {
+    "noun": "problem",
+    "indef_sg": "problem",
+    "def_sg": "problemet",
+    "indef_pl": "problem",
+    "def_pl": "problemen",
+    "meaning": "problem",
+    "article": "ett"
+  },
+  {
+    "noun": "regel",
+    "indef_sg": "regel",
+    "def_sg": "regeln",
+    "indef_pl": "regler",
+    "def_pl": "reglerna",
+    "meaning": "rule",
+    "article": "en"
+  },
+  {
+    "noun": "resultat",
+    "indef_sg": "resultat",
+    "def_sg": "resultatet",
+    "indef_pl": "resultat",
+    "def_pl": "resultaten",
+    "meaning": "result",
+    "article": "ett"
+  },
+  {
+    "noun": "område",
+    "indef_sg": "område",
+    "def_sg": "området",
+    "indef_pl": "områden",
+    "def_pl": "områdena",
+    "meaning": "area, region",
+    "article": "ett"
+  },
+  {
+    "noun": "bostad",
+    "indef_sg": "bostad",
+    "def_sg": "bostaden",
+    "indef_pl": "bostäder",
+    "def_pl": "bostäderna",
+    "meaning": "housing, residence",
+    "article": "en"
+  },
+  {
+    "noun": "mor",
+    "indef_sg": "mor",
+    "def_sg": "modern",
+    "indef_pl": "mödrar",
+    "def_pl": "mödrarna",
+    "meaning": "mother",
+    "article": "en"
+  },
+  {
+    "noun": "hem",
+    "indef_sg": "hem",
+    "def_sg": "hemmet",
+    "indef_pl": "hem",
+    "def_pl": "hemmen",
+    "meaning": "home",
+    "article": "ett"
+  },
+  {
+    "noun": "patient",
+    "indef_sg": "patient",
+    "def_sg": "patienten",
+    "indef_pl": "patienter",
+    "def_pl": "patienterna",
+    "meaning": "patient",
+    "article": "en"
+  },
+  {
+    "noun": "val",
+    "indef_sg": "val",
+    "def_sg": "valet",
+    "indef_pl": "val",
+    "def_pl": "valen",
+    "meaning": "choice, election",
+    "article": "ett"
+  },
+  {
+    "noun": "ämne",
+    "indef_sg": "ämne",
+    "def_sg": "ämnet",
+    "indef_pl": "ämnen",
+    "def_pl": "ämnena",
+    "meaning": "subject, topic",
+    "article": "ett"
+  },
+  {
+    "noun": "elev",
+    "indef_sg": "elev",
+    "def_sg": "eleven",
+    "indef_pl": "elever",
+    "def_pl": "eleverna",
+    "meaning": "student",
+    "article": "en"
+  },
+  {
+    "noun": "kommun",
+    "indef_sg": "kommun",
+    "def_sg": "kommunen",
+    "indef_pl": "kommuner",
+    "def_pl": "Kommunerna",
+    "meaning": "municipality",
+    "article": "en"
+  },
+  {
+    "noun": "lägenhet",
+    "indef_sg": "lägenhet",
+    "def_sg": "lägenheten",
+    "indef_pl": "lägenheter",
+    "def_pl": "lägenheterna",
+    "meaning": "apartment",
+    "article": "en"
+  },
+  {
+    "noun": "krav",
+    "indef_sg": "krav",
+    "def_sg": "kravet",
+    "indef_pl": "krav",
+    "def_pl": "kraven",
+    "meaning": "requirement, demand",
+    "article": "ett"
+  },
+  {
+    "noun": "individ",
+    "indef_sg": "individ",
+    "def_sg": "individens",
+    "indef_pl": "individer",
+    "def_pl": "individerna",
+    "meaning": "individual",
+    "article": "en"
+  },
+  {
+    "noun": "funktion",
+    "indef_sg": "funktion",
+    "def_sg": "funktionen",
+    "indef_pl": "funktioner",
+    "def_pl": "funktionerna",
+    "meaning": "function",
+    "article": "en"
+  },
+  {
+    "noun": "ort",
+    "indef_sg": "ort",
+    "def_sg": "orten",
+    "indef_pl": "orter",
+    "def_pl": "orterna",
+    "meaning": "place, locality",
+    "article": "en"
+  },
+  {
+    "noun": "väg",
+    "indef_sg": "väg",
+    "def_sg": "vägen",
+    "indef_pl": "vägar",
+    "def_pl": "vägarna",
+    "meaning": "road, way",
+    "article": "en"
+  },
+  {
+    "noun": "hyra",
+    "indef_sg": "hyra",
+    "def_sg": "hyran",
+    "indef_pl": "hyror",
+    "def_pl": "hyrorna",
+    "meaning": "rent",
+    "article": "en"
+  },
+  {
+    "noun": "uppfattning",
+    "indef_sg": "uppfattning",
+    "def_sg": "uppfattningen",
+    "indef_pl": "uppfattningar",
+    "def_pl": "Uppfattningarna",
+    "meaning": "perception, opinion",
+    "article": "en"
+  },
+  {
+    "noun": "plats",
+    "indef_sg": "plats",
+    "def_sg": "platsen",
+    "indef_pl": "platser",
+    "def_pl": "platserna",
+    "meaning": "place, spot",
+    "article": "en"
+  },
+  {
+    "noun": "postnummer",
+    "indef_sg": "postnummer",
+    "def_sg": "postnumret",
+    "indef_pl": "postnummer",
+    "def_pl": "postnumren",
+    "meaning": "postal code",
+    "article": "ett"
+  },
+  {
+    "noun": "behov",
+    "indef_sg": "behov",
+    "def_sg": "behovet",
+    "indef_pl": "behov",
+    "def_pl": "behoven",
+    "meaning": "need",
+    "article": "ett"
+  },
+  {
+    "noun": "mamma",
+    "indef_sg": "mamma",
+    "def_sg": "mamman",
+    "indef_pl": "mammor",
+    "def_pl": "mammorna",
+    "meaning": "mom",
+    "article": "en"
+  },
+  {
+    "noun": "sak",
+    "indef_sg": "sak",
+    "def_sg": "saken",
+    "indef_pl": "saker",
+    "def_pl": "sakerna",
+    "meaning": "thing, object",
+    "article": "en"
+  },
+  {
+    "noun": "far",
+    "indef_sg": "far",
+    "def_sg": "fadern",
+    "indef_pl": "fäder",
+    "def_pl": "Fäderna",
+    "meaning": "father",
+    "article": "en"
+  },
+  {
+    "noun": "ålder",
+    "indef_sg": "ålder",
+    "def_sg": "åldern",
+    "indef_pl": "åldrar",
+    "def_pl": "åldrarna",
+    "meaning": "age",
+    "article": "en"
+  },
+  {
+    "noun": "förutsättning",
+    "indef_sg": "förutsättning",
+    "def_sg": "förutsättningen",
+    "indef_pl": "förutsättningar",
+    "def_pl": "förutsättningarna",
+    "meaning": "condition, requirement",
+    "article": "en"
+  },
+  {
+    "noun": "företag",
+    "indef_sg": "företag",
+    "def_sg": "företaget",
+    "indef_pl": "företag",
+    "def_pl": "företagen",
+    "meaning": "company, business",
+    "article": "ett"
+  },
+  {
+    "noun": "jobb",
+    "indef_sg": "jobb",
+    "def_sg": "jobbet",
+    "indef_pl": "jobb",
+    "def_pl": "jobben",
+    "meaning": "job",
+    "article": "ett"
+  },
+  {
+    "noun": "stat",
+    "indef_sg": "Stat",
+    "def_sg": "staten",
+    "indef_pl": "stater",
+    "def_pl": "staterna",
+    "meaning": "state",
+    "article": "en"
+  },
+  {
+    "noun": "månad",
+    "indef_sg": "månad",
+    "def_sg": "månaden",
+    "indef_pl": "månader",
+    "def_pl": "månaderna",
+    "meaning": "month",
+    "article": "en"
+  },
+  {
+    "noun": "yrke",
+    "indef_sg": "yrke",
+    "def_sg": "yrket",
+    "indef_pl": "yrken",
+    "def_pl": "yrkena",
+    "meaning": "profession",
+    "article": "ett"
+  },
+  {
+    "noun": "art",
+    "indef_sg": "art",
+    "def_sg": "arten",
+    "indef_pl": "arter",
+    "def_pl": "arterna",
+    "meaning": "species, kind",
+    "article": "en"
+  },
+  {
+    "noun": "bild",
+    "indef_sg": "bild",
+    "def_sg": "bilden",
+    "indef_pl": "bilder",
+    "def_pl": "bilderna",
+    "meaning": "image, picture",
+    "article": "en"
+  },
+  {
+    "noun": "flicka",
+    "indef_sg": "flicka",
+    "def_sg": "flickan",
+    "indef_pl": "flickor",
+    "def_pl": "flickorna",
+    "meaning": "girl",
+    "article": "en"
+  },
+  {
+    "noun": "jord",
+    "indef_sg": "jord",
+    "def_sg": "jordens",
+    "indef_pl": "jordar",
+    "def_pl": "Jordarnas",
+    "meaning": "earth, soil",
+    "article": "en"
+  },
+  {
+    "noun": "hustru",
+    "indef_sg": "hustru",
+    "def_sg": "hustrun",
+    "indef_pl": "hustrur",
+    "def_pl": "Hustrurna",
+    "meaning": "wife (old fashioned)",
+    "article": "en"
+  },
+  {
+    "noun": "lön",
+    "indef_sg": "lön",
+    "def_sg": "lönen",
+    "indef_pl": "löner",
+    "def_pl": "lönerna",
+    "meaning": "salary",
+    "article": "en"
+  },
+  {
+    "noun": "belopp",
+    "indef_sg": "belopp",
+    "def_sg": "beloppet",
+    "indef_pl": "belopp",
+    "def_pl": "beloppen",
+    "meaning": "amount, sum",
+    "article": "ett"
+  },
+  {
+    "noun": "kostnad",
+    "indef_sg": "kostnad",
+    "def_sg": "kostnaden",
+    "indef_pl": "kostnader",
+    "def_pl": "kostnaderna",
+    "meaning": "cost",
+    "article": "en"
+  },
+  {
+    "noun": "skillnad",
+    "indef_sg": "skillnad",
+    "def_sg": "skillnaden",
+    "indef_pl": "skillnader",
+    "def_pl": "Skillnaderna",
+    "meaning": "difference",
+    "article": "en"
+  },
+  {
+    "noun": "bostadstillägg",
+    "indef_sg": "bostadstillägg",
+    "def_sg": "bostadstillägget",
+    "indef_pl": "bostadstillägg",
+    "def_pl": "bostadstilläggen",
+    "meaning": "housing allowance",
+    "article": "ett"
+  },
+  {
+    "noun": "bidrag",
+    "indef_sg": "bidrag",
+    "def_sg": "Bidraget",
+    "indef_pl": "bidrag",
+    "def_pl": "bidragen",
+    "meaning": "grant, subsidy",
+    "article": "ett"
+  },
+  {
+    "noun": "effekt",
+    "indef_sg": "effekt",
+    "def_sg": "effekten",
+    "indef_pl": "effekter",
+    "def_pl": "effekterna",
+    "meaning": "effect",
+    "article": "en"
+  },
+  {
+    "noun": "försök",
+    "indef_sg": "försök",
+    "def_sg": "försöket",
+    "indef_pl": "försök",
+    "def_pl": "försöken",
+    "meaning": "attempt",
+    "article": "ett"
+  },
+  {
+    "noun": "leksak",
+    "indef_sg": "leksak",
+    "def_sg": "leksaken",
+    "indef_pl": "leksaker",
+    "def_pl": "leksakerna",
+    "meaning": "toy",
+    "article": "en"
+  },
+  {
+    "noun": "pension",
+    "indef_sg": "pension",
+    "def_sg": "pensionen",
+    "indef_pl": "pensioner",
+    "def_pl": "pensionerna",
+    "meaning": "pension",
+    "article": "en"
+  },
+  {
+    "noun": "förändring",
+    "indef_sg": "förändring",
+    "def_sg": "förändringen",
+    "indef_pl": "förändringar",
+    "def_pl": "förändringarna",
+    "meaning": "change",
+    "article": "en"
+  },
+  {
+    "noun": "typ",
+    "indef_sg": "typ",
+    "def_sg": "typen",
+    "indef_pl": "typer",
+    "def_pl": "typerna",
+    "meaning": "type",
+    "article": "en"
+  },
+  {
+    "noun": "skäl",
+    "indef_sg": "skäl",
+    "def_sg": "Skälet",
+    "indef_pl": "skäl",
+    "def_pl": "skälen",
+    "meaning": "reason",
+    "article": "ett"
+  },
+  {
+    "noun": "medborgare",
+    "indef_sg": "medborgare",
+    "def_sg": "medborgarens",
+    "indef_pl": "medborgare",
+    "def_pl": "medborgarna",
+    "meaning": "citizen",
+    "article": "en"
+  },
+  {
+    "noun": "siffra",
+    "indef_sg": "siffra",
+    "def_sg": "siffran",
+    "indef_pl": "siffror",
+    "def_pl": "siffrorna",
+    "meaning": "digit, number",
+    "article": "en"
+  },
+  {
+    "noun": "orsak",
+    "indef_sg": "orsak",
+    "def_sg": "orsaken",
+    "indef_pl": "orsaker",
+    "def_pl": "orsakerna",
+    "meaning": "cause",
+    "article": "en"
+  },
+  {
+    "noun": "valsedel",
+    "indef_sg": "valsedel",
+    "def_sg": "valsedeln",
+    "indef_pl": "valsedlar",
+    "def_pl": "Valsedlarna",
+    "meaning": "ballot paper",
+    "article": "en"
+  },
+  {
+    "noun": "hus",
+    "indef_sg": "hus",
+    "def_sg": "huset",
+    "indef_pl": "hus",
+    "def_pl": "husen",
+    "meaning": "house",
+    "article": "ett"
+  },
+  {
+    "noun": "läkare",
+    "indef_sg": "läkare",
+    "def_sg": "läkaren",
+    "indef_pl": "läkare",
+    "def_pl": "läkarna",
+    "meaning": "doctor",
+    "article": "en"
+  },
+  {
+    "noun": "institution",
+    "indef_sg": "institution",
+    "def_sg": "institutionen",
+    "indef_pl": "institutioner",
+    "def_pl": "institutionerna",
+    "meaning": "institution",
+    "article": "en"
+  },
+  {
+    "noun": "svar",
+    "indef_sg": "svar",
+    "def_sg": "svaret",
+    "indef_pl": "svar",
+    "def_pl": "svaren",
+    "meaning": "answer",
+    "article": "ett"
+  },
+  {
+    "noun": "pojke",
+    "indef_sg": "pojke",
+    "def_sg": "pojken",
+    "indef_pl": "pojkar",
+    "def_pl": "pojkarna",
+    "meaning": "boy",
+    "article": "en"
+  },
+  {
+    "noun": "princip",
+    "indef_sg": "princip",
+    "def_sg": "principen",
+    "indef_pl": "principer",
+    "def_pl": "principerna",
+    "meaning": "principle",
+    "article": "en"
+  },
+  {
+    "noun": "tillgång",
+    "indef_sg": "tillgång",
+    "def_sg": "tillgången",
+    "indef_pl": "tillgångar",
+    "def_pl": "tillgångarna",
+    "meaning": "access, resource",
+    "article": "en"
+  },
+  {
+    "noun": "upplysning",
+    "indef_sg": "upplysning",
+    "def_sg": "upplysningen",
+    "indef_pl": "upplysningar",
+    "def_pl": "upplysningarna",
+    "meaning": "information",
+    "article": "en"
+  },
+  {
+    "noun": "bedömning",
+    "indef_sg": "bedömning",
+    "def_sg": "bedömningen",
+    "indef_pl": "bedömningar",
+    "def_pl": "bedömningarna",
+    "meaning": "assessment, judgment",
+    "article": "en"
+  },
+  {
+    "noun": "kön",
+    "indef_sg": "kön",
+    "def_sg": "könet",
+    "indef_pl": "kön",
+    "def_pl": "könen",
+    "meaning": "sex, gender",
+    "article": "ett"
+  },
+  {
+    "noun": "industri",
+    "indef_sg": "industri",
+    "def_sg": "industrin",
+    "indef_pl": "industrier",
+    "def_pl": "industrierna",
+    "meaning": "industry",
+    "article": "en"
+  },
+  {
+    "noun": "dubb",
+    "indef_sg": "dubb",
+    "def_sg": "dubben",
+    "indef_pl": "dubbar",
+    "def_pl": "dubbarna",
+    "meaning": "tape",
+    "article": "en"
+  },
+  {
+    "noun": "djur",
+    "indef_sg": "djur",
+    "def_sg": "djurets",
+    "indef_pl": "djur",
+    "def_pl": "djuren",
+    "meaning": "animal",
+    "article": "en"
+  },
+  {
+    "noun": "hemmafru",
+    "indef_sg": "hemmafru",
+    "def_sg": "Hemmafrun",
+    "indef_pl": "hemmafruar",
+    "def_pl": "hemmafruarnas",
+    "meaning": "housewife",
+    "article": "en"
+  },
+  {
+    "noun": "sjukhus",
+    "indef_sg": "sjukhus",
+    "def_sg": "sjukhuset",
+    "indef_pl": "sjukhus",
+    "def_pl": "sjukhusen",
+    "meaning": "hospital",
+    "article": "ett"
+  },
+  {
+    "noun": "förbindelse",
+    "indef_sg": "förbindelse",
+    "def_sg": "förbindelsen",
+    "indef_pl": "förbindelser",
+    "def_pl": "förbindelserna",
+    "meaning": "connection",
+    "article": "en"
+  }
+]
