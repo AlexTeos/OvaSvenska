@@ -8,8 +8,9 @@ from lib.models import db, User, Word, UserWordProgress, INTERVALS, MAX_MASTERY_
 
 
 # Configuration
+DATABASE_URI = os.getenv('DATABASE_URI', 'sqlite:///flashcards.db')
 app = Flask(__name__, template_folder='templates')
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///flashcards.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URI
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db.init_app(app)
 CORS(app)
@@ -29,7 +30,8 @@ if __name__ == '__main__':
     args = p.parse_args()
 
     # Auto-init database on first run
-    if not os.path.exists('flashcards.db'):
+    db_path = DATABASE_URI.replace('sqlite:///', '')
+    if not os.path.exists(db_path):
         with app.app_context():
             from app import init_db
             init_db(db, Word)
