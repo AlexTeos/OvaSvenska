@@ -1,10 +1,19 @@
 import argparse
+import logging
 import os
 
 from flask import Flask
 from flask_cors import CORS
 
 from lib.models import db, User, Word, UserWordProgress, INTERVALS, MAX_MASTERY_LEVEL
+
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
 
 
 # Configuration
@@ -32,9 +41,12 @@ if __name__ == '__main__':
     # Auto-init database on first run
     db_path = DATABASE_URI.replace('sqlite:///', '')
     if not os.path.exists(db_path):
+        logger.info(f"Initializing database at {db_path}")
         with app.app_context():
             from app import init_db
             init_db(db, Word)
+            logger.info("Database initialized successfully")
 
+    logger.info(f"Starting Flask app on {args.host}:{args.port}")
     app.run(debug=True, host=args.host, port=args.port)
 
