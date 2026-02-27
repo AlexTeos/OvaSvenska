@@ -95,6 +95,24 @@ def register_routes(app, db):
 
         return new_word_query.order_by(Word.id).first()
 
+    def validate_user(user_id):
+        """Validate user exists and return user instance.
+
+        Args:
+            user_id: User ID to validate
+
+        Returns:
+            Tuple of (user, error_response) where error_response is None if valid
+        """
+        if not user_id:
+            return None, (jsonify({'error': 'user_id required'}), 400)
+
+        user = db.session.get(User, user_id)
+        if not user:
+            return None, (jsonify({'error': 'User not found'}), 404)
+
+        return user, None
+
 
     @app.route("/")
     def web():
@@ -178,13 +196,9 @@ def register_routes(app, db):
         exclude_word_id = request.args.get('exclude', type=int)
         exclude_word_ids_str = request.args.get('exclude', type=str)  # Can be comma-separated list
 
-        if not user_id:
-            return jsonify({'error': 'user_id required'}), 400
-
-        # Get user to verify exists
-        user = db.session.get(User, user_id)
-        if not user:
-            return jsonify({'error': 'User not found'}), 404
+        user, error = validate_user(user_id)
+        if error:
+            return error
 
         now = datetime.now()
         exclude_ids = parse_exclude_ids(exclude_word_id, exclude_word_ids_str)
@@ -214,10 +228,9 @@ def register_routes(app, db):
         if not user_id or correct is None:
             return jsonify({'error': 'user_id and correct required'}), 400
 
-        # Get user and progress
-        user = db.session.get(User, user_id)
-        if not user:
-            return jsonify({'error': 'User not found'}), 404
+        user, error = validate_user(user_id)
+        if error:
+            return error
 
         progress = db.session.query(UserWordProgress).filter_by(
             user_id=user_id,
@@ -264,10 +277,9 @@ def register_routes(app, db):
         if not user_id:
             return jsonify({'error': 'user_id required'}), 400
 
-        # Get user and progress
-        user = db.session.get(User, user_id)
-        if not user:
-            return jsonify({'error': 'User not found'}), 404
+        user, error = validate_user(user_id)
+        if error:
+            return error
 
         progress = db.session.query(UserWordProgress).filter_by(
             user_id=user_id,
@@ -312,9 +324,9 @@ def register_routes(app, db):
         if mode not in ['translation_first', 'word_first']:
             return jsonify({'error': 'Invalid mode. Must be translation_first or word_first'}), 400
 
-        user = db.session.get(User, user_id)
-        if not user:
-            return jsonify({'error': 'User not found'}), 404
+        user, error = validate_user(user_id)
+        if error:
+            return error
 
         user.flashcard_mode = mode
         db.session.commit()
@@ -349,13 +361,9 @@ def register_routes(app, db):
         """Get user statistics"""
         user_id = request.args.get('user_id')
 
-        if not user_id:
-            return jsonify({'error': 'user_id required'}), 400
-
-        # Get user to verify exists
-        user = db.session.get(User, user_id)
-        if not user:
-            return jsonify({'error': 'User not found'}), 404
+        user, error = validate_user(user_id)
+        if error:
+            return error
 
         # Total words in database
         total_words = db.session.query(Word).count()
@@ -398,13 +406,9 @@ def register_routes(app, db):
         """Get word count by level for a user"""
         user_id = request.args.get('user_id')
 
-        if not user_id:
-            return jsonify({'error': 'user_id required'}), 400
-
-        # Get user to verify exists
-        user = db.session.get(User, user_id)
-        if not user:
-            return jsonify({'error': 'User not found'}), 404
+        user, error = validate_user(user_id)
+        if error:
+            return error
 
         # Count words by level (exclude deleted words)
         level_counts = {0: 0, 1: 0, 2: 0, 3: 0, 4: 0}
