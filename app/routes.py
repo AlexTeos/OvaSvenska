@@ -1,5 +1,9 @@
+import logging
 from datetime import datetime, timedelta
 from flask import request, jsonify, render_template, send_from_directory
+from sqlalchemy.exc import SQLAlchemyError
+
+logger = logging.getLogger(__name__)
 
 
 def register_routes(app, db):
@@ -195,31 +199,37 @@ def register_routes(app, db):
         if not telegram_id:
             return jsonify({'error': 'Telegram ID required'}), 400
 
-        user = db.session.get(User, telegram_id)
+        try:
+            user = db.session.get(User, telegram_id)
 
-        if not user:
-            # Create new user
-            user = User(
-                id=telegram_id,
-                username=username,
-                first_name=first_name,
-                last_name=last_name
-            )
-            db.session.add(user)
-            db.session.commit()
+            if not user:
+                # Create new user
+                user = User(
+                    id=telegram_id,
+                    username=username,
+                    first_name=first_name,
+                    last_name=last_name
+                )
+                db.session.add(user)
+                db.session.commit()
+                logger.info(f"Created new user: {telegram_id}")
 
-        # Set default mode if not set
-        if not user.flashcard_mode:
-            user.flashcard_mode = 'word_first'
-            db.session.commit()
+            # Set default mode if not set
+            if not user.flashcard_mode:
+                user.flashcard_mode = 'word_first'
+                db.session.commit()
 
-        return jsonify({
-            'id': user.id,
-            'username': user.username,
-            'first_name': user.first_name,
-            'last_name': user.last_name,
-            'flashcard_mode': user.flashcard_mode or 'word_first'
-        }), 200
+            return jsonify({
+                'id': user.id,
+                'username': user.username,
+                'first_name': user.first_name,
+                'last_name': user.last_name,
+                'flashcard_mode': user.flashcard_mode or 'word_first'
+            }), 200
+        except SQLAlchemyError as e:
+            db.session.rollback()
+            logger.error(f"Database error in create_or_get_user: {e}")
+            return jsonify({'error': 'Internal server error'}), 500
 
 
     # ============= API: CARDS =============
@@ -256,93 +266,103 @@ def register_routes(app, db):
     @app.route('/api/cards/<int:word_id>/review', methods=['POST'])
     def review_card(word_id):
         """Submit a review (correct/incorrect) and update progress"""
-        data = request.get_json()
-        user_id = data.get('user_id')
-        correct = data.get('correct')
+        try:
+            data = request.get_json()
+            user_id = data.get('user_id')
+            correct = data.get('correct')
 
-        user, error = validate_user(user_id)
-        if error:
-            return error
+            user, error = validate_user(user_id)
+            if error:
+                return error
 
-        correct, error = validate_boolean(correct, 'correct')
-        if error:
-            return error
+            correct, error = validate_boolean(correct, 'correct')
+            if error:
+                return error
 
-        progress = db.session.query(UserWordProgress).filter_by(
-            user_id=user_id,
-            word_id=word_id
-        ).first()
-
-        # Create progress if it doesn't exist (first time answering this word)
-        if not progress:
-            progress = UserWordProgress(
+            progress = db.session.query(UserWordProgress).filter_by(
                 user_id=user_id,
-                word_id=word_id,
-                level=0,
-                next_review_at=datetime.now()
-            )
-            db.session.add(progress)
+                word_id=word_id
+            ).first()
 
-        # Update level based on correctness
-        if correct:
-            progress.level = min(progress.level + 1, MAX_MASTERY_LEVEL)
-        else:
-            progress.level = 0  # reset to 0
+            # Create progress if it doesn't exist (first time answering this word)
+            if not progress:
+                progress = UserWordProgress(
+                    user_id=user_id,
+                    word_id=word_id,
+                    level=0,
+                    next_review_at=datetime.now()
+                )
+                db.session.add(progress)
 
-        # Calculate next review time using current timestamp
-        now = datetime.now()
-        interval = INTERVALS.get(progress.level, timedelta(hours=1))
-        progress.last_review_at = now
-        progress.next_review_at = now + interval
+            # Update level based on correctness
+            if correct:
+                progress.level = min(progress.level + 1, MAX_MASTERY_LEVEL)
+            else:
+                progress.level = 0  # reset to 0
 
-        db.session.commit()
+            # Calculate next review time using current timestamp
+            now = datetime.now()
+            interval = INTERVALS.get(progress.level, timedelta(hours=1))
+            progress.last_review_at = now
+            progress.next_review_at = now + interval
 
-        return jsonify({
-            'word_id': word_id,
-            'level': progress.level,
-            'next_review_at': progress.next_review_at.isoformat()
-        })
+            db.session.commit()
+
+            return jsonify({
+                'word_id': word_id,
+                'level': progress.level,
+                'next_review_at': progress.next_review_at.isoformat()
+            })
+        except SQLAlchemyError as e:
+            db.session.rollback()
+            logger.error(f"Database error in review_card: {e}")
+            return jsonify({'error': 'Internal server error'}), 500
 
 
     @app.route('/api/cards/<int:word_id>/delete', methods=['POST'])
     def delete_card(word_id):
         """Delete/skip a card by marking it as deleted"""
-        data = request.get_json()
-        user_id = data.get('user_id')
+        try:
+            data = request.get_json()
+            user_id = data.get('user_id')
 
-        if not user_id:
-            return jsonify({'error': 'user_id required'}), 400
+            if not user_id:
+                return jsonify({'error': 'user_id required'}), 400
 
-        user, error = validate_user(user_id)
-        if error:
-            return error
+            user, error = validate_user(user_id)
+            if error:
+                return error
 
-        progress = db.session.query(UserWordProgress).filter_by(
-            user_id=user_id,
-            word_id=word_id
-        ).first()
-
-        # Create progress if it doesn't exist
-        if not progress:
-            progress = UserWordProgress(
+            progress = db.session.query(UserWordProgress).filter_by(
                 user_id=user_id,
-                word_id=word_id,
-                level=0,
-                next_review_at=datetime.now(),
-                is_deleted=True
-            )
-            db.session.add(progress)
-        else:
-            # Mark as deleted
-            progress.is_deleted = True
-            progress.last_review_at = datetime.now()
+                word_id=word_id
+            ).first()
 
-        db.session.commit()
+            # Create progress if it doesn't exist
+            if not progress:
+                progress = UserWordProgress(
+                    user_id=user_id,
+                    word_id=word_id,
+                    level=0,
+                    next_review_at=datetime.now(),
+                    is_deleted=True
+                )
+                db.session.add(progress)
+            else:
+                # Mark as deleted
+                progress.is_deleted = True
+                progress.last_review_at = datetime.now()
 
-        return jsonify({
-            'word_id': word_id,
-            'is_deleted': True
-        }), 200
+            db.session.commit()
+
+            return jsonify({
+                'word_id': word_id,
+                'is_deleted': True
+            }), 200
+        except SQLAlchemyError as e:
+            db.session.rollback()
+            logger.error(f"Database error in delete_card: {e}")
+            return jsonify({'error': 'Internal server error'}), 500
 
 
     # ============= API: SETTINGS =============
@@ -350,43 +370,53 @@ def register_routes(app, db):
     @app.route('/api/settings/flashcard-mode', methods=['POST'])
     def set_flashcard_mode():
         """Set flashcard display mode"""
-        data = request.get_json()
-        user_id = data.get('user_id')
-        mode = data.get('mode')
+        try:
+            data = request.get_json()
+            user_id = data.get('user_id')
+            mode = data.get('mode')
 
-        user, error = validate_user(user_id)
-        if error:
-            return error
+            user, error = validate_user(user_id)
+            if error:
+                return error
 
-        mode, error = validate_string(mode, 'mode', ['translation_first', 'word_first'])
-        if error:
-            return error
+            mode, error = validate_string(mode, 'mode', ['translation_first', 'word_first'])
+            if error:
+                return error
 
-        user.flashcard_mode = mode
-        db.session.commit()
+            user.flashcard_mode = mode
+            db.session.commit()
 
-        return jsonify({'mode': user.flashcard_mode}), 200
+            return jsonify({'mode': user.flashcard_mode}), 200
+        except SQLAlchemyError as e:
+            db.session.rollback()
+            logger.error(f"Database error in set_flashcard_mode: {e}")
+            return jsonify({'error': 'Internal server error'}), 500
 
 
     @app.route('/api/settings/reset-progress', methods=['POST'])
     def reset_progress():
         """Reset all progress for a user"""
-        data = request.get_json()
-        user_id = data.get('user_id')
-        confirm = data.get('confirm')
+        try:
+            data = request.get_json()
+            user_id = data.get('user_id')
+            confirm = data.get('confirm')
 
-        user, error = validate_user(user_id)
-        if error:
-            return error
+            user, error = validate_user(user_id)
+            if error:
+                return error
 
-        if not confirm:
-            return jsonify({'error': 'confirmation required'}), 400
+            if not confirm:
+                return jsonify({'error': 'confirmation required'}), 400
 
-        # Delete all progress for this user
-        db.session.query(UserWordProgress).filter_by(user_id=user_id).delete()
-        db.session.commit()
+            # Delete all progress for this user
+            db.session.query(UserWordProgress).filter_by(user_id=user_id).delete()
+            db.session.commit()
 
-        return jsonify({'message': 'Progress reset successfully'}), 200
+            return jsonify({'message': 'Progress reset successfully'}), 200
+        except SQLAlchemyError as e:
+            db.session.rollback()
+            logger.error(f"Database error in reset_progress: {e}")
+            return jsonify({'error': 'Internal server error'}), 500
 
 
     # ============= API: STATS =============
