@@ -846,6 +846,12 @@
         async function deleteCard() {
             if (!currentCard || !currentUserId) return;
 
+            // Show confirmation dialog
+            const confirmed = confirm('Are you sure you want to remove this card?');
+            if (!confirmed) {
+                return; // User cancelled, do nothing
+            }
+
             // Store current word_id BEFORE loading next card
             const currentWordId = currentCard.word_id;
 
