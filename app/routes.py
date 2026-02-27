@@ -113,6 +113,41 @@ def register_routes(app, db):
 
         return user, None
 
+    def validate_boolean(value, field_name):
+        """Validate that a value is a boolean.
+
+        Args:
+            value: Value to validate
+            field_name: Name of the field for error message
+
+        Returns:
+            Tuple of (bool_value, error_response) where error_response is None if valid
+        """
+        if value is None:
+            return None, (jsonify({'error': f'{field_name} required'}), 400)
+        if not isinstance(value, bool):
+            return None, (jsonify({'error': f'{field_name} must be a boolean'}), 400)
+        return value, None
+
+    def validate_string(value, field_name, allowed_values=None):
+        """Validate that a value is a string and optionally check against allowed values.
+
+        Args:
+            value: Value to validate
+            field_name: Name of the field for error message
+            allowed_values: Optional list of allowed string values
+
+        Returns:
+            Tuple of (string_value, error_response) where error_response is None if valid
+        """
+        if not value:
+            return None, (jsonify({'error': f'{field_name} required'}), 400)
+        if not isinstance(value, str):
+            return None, (jsonify({'error': f'{field_name} must be a string'}), 400)
+        if allowed_values and value not in allowed_values:
+            return None, (jsonify({'error': f'Invalid {field_name}. Must be one of: {", ".join(allowed_values)}'}), 400)
+        return value, None
+
 
     @app.route("/")
     def web():
@@ -223,12 +258,13 @@ def register_routes(app, db):
         """Submit a review (correct/incorrect) and update progress"""
         data = request.get_json()
         user_id = data.get('user_id')
-        correct = data.get('correct')  # boolean
-
-        if not user_id or correct is None:
-            return jsonify({'error': 'user_id and correct required'}), 400
+        correct = data.get('correct')
 
         user, error = validate_user(user_id)
+        if error:
+            return error
+
+        correct, error = validate_boolean(correct, 'correct')
         if error:
             return error
 
@@ -316,15 +352,13 @@ def register_routes(app, db):
         """Set flashcard display mode"""
         data = request.get_json()
         user_id = data.get('user_id')
-        mode = data.get('mode')  # 'translation_first' or 'word_first'
-
-        if not user_id or not mode:
-            return jsonify({'error': 'user_id and mode required'}), 400
-
-        if mode not in ['translation_first', 'word_first']:
-            return jsonify({'error': 'Invalid mode. Must be translation_first or word_first'}), 400
+        mode = data.get('mode')
 
         user, error = validate_user(user_id)
+        if error:
+            return error
+
+        mode, error = validate_string(mode, 'mode', ['translation_first', 'word_first'])
         if error:
             return error
 
@@ -341,8 +375,9 @@ def register_routes(app, db):
         user_id = data.get('user_id')
         confirm = data.get('confirm')
 
-        if not user_id:
-            return jsonify({'error': 'user_id required'}), 400
+        user, error = validate_user(user_id)
+        if error:
+            return error
 
         if not confirm:
             return jsonify({'error': 'confirmation required'}), 400
