@@ -54,12 +54,9 @@ def register_routes(app, db):
         if not telegram_id:
             return jsonify({'error': 'Telegram ID required'}), 400
 
-        print(f"[DEBUG] Looking for user with telegram_id={telegram_id}")
         user = db.session.get(User, telegram_id)
-        print(f"[DEBUG] Found user: {user}")
 
         if not user:
-            print(f"[DEBUG] Creating new user...")
             # Create new user
             user = User(
                 id=telegram_id,
@@ -69,7 +66,6 @@ def register_routes(app, db):
             )
             db.session.add(user)
             db.session.commit()
-            print(f"[DEBUG] User created and committed: {user}")
 
         # Set default mode if not set
         if not user.flashcard_mode:
