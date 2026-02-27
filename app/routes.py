@@ -26,6 +26,75 @@ def register_routes(app, db):
             exclude_ids = [exclude_word_id]
         return exclude_ids
 
+    def build_word_response(word, level=None):
+        """Build JSON response for a word card.
+
+        Args:
+            word: Word model instance
+            level: Optional progress level
+
+        Returns:
+            Dictionary with word data
+        """
+        return {
+            'word_id': word.id,
+            'word': word.word,
+            'translation': word.translation,
+            'details': word.details,
+            'word_type': word.word_type,
+            'example_swedish': word.example_swedish,
+            'example_english': word.example_english,
+            'level': level
+        }
+
+    def get_ready_for_review(user_id, exclude_ids, now):
+        """Get a card that's ready for review.
+
+        Args:
+            user_id: User ID
+            exclude_ids: List of word IDs to exclude
+            now: Current datetime
+
+        Returns:
+            Tuple of (progress_obj, word) or None
+        """
+        query = db.session.query(UserWordProgress, Word)\
+            .join(Word, UserWordProgress.word_id == Word.id)\
+            .filter(UserWordProgress.user_id == user_id)\
+            .filter(UserWordProgress.next_review_at <= now)\
+            .filter(UserWordProgress.is_deleted == False)
+
+        if exclude_ids:
+            query = query.filter(Word.id.notin_(exclude_ids))
+
+        return query.order_by(UserWordProgress.next_review_at.asc()).first()
+
+    def get_new_word(user_id, exclude_ids):
+        """Get a new word that hasn't been started yet.
+
+        Args:
+            user_id: User ID
+            exclude_ids: List of word IDs to exclude
+
+        Returns:
+            Word model instance or None
+        """
+        new_word_query = db.session.query(Word)\
+            .outerjoin(UserWordProgress,
+                (UserWordProgress.word_id == Word.id) &
+                (UserWordProgress.user_id == user_id))\
+            .filter(UserWordProgress.id.is_(None))\
+            .filter(Word.id.notin_(
+                db.session.query(UserWordProgress.word_id)
+                    .filter_by(user_id=user_id)
+                    .filter(UserWordProgress.is_deleted == True)
+            ))
+
+        if exclude_ids:
+            new_word_query = new_word_query.filter(Word.id.notin_(exclude_ids))
+
+        return new_word_query.order_by(Word.id).first()
+
 
     @app.route("/")
     def web():
@@ -118,66 +187,18 @@ def register_routes(app, db):
             return jsonify({'error': 'User not found'}), 404
 
         now = datetime.now()
-
-        # First, try to find a word with existing progress that's ready for review
-        query = db.session.query(UserWordProgress, Word)\
-            .join(Word, UserWordProgress.word_id == Word.id)\
-            .filter(UserWordProgress.user_id == user_id)\
-            .filter(UserWordProgress.next_review_at <= now)\
-            .filter(UserWordProgress.is_deleted == False)
-
-        # Parse exclude word IDs
         exclude_ids = parse_exclude_ids(exclude_word_id, exclude_word_ids_str)
 
-        # Exclude words if specified
-        if exclude_ids:
-            query = query.filter(Word.id.notin_(exclude_ids))
-
-        # Get the card that has been ready the longest
-        progress = query.order_by(UserWordProgress.next_review_at.asc()).first()
-
+        # Try to find a word ready for review
+        progress = get_ready_for_review(user_id, exclude_ids, now)
         if progress:
             progress_obj, word = progress
-            return jsonify({
-                'word_id': word.id,
-                'word': word.word,
-                'translation': word.translation,
-                'details': word.details,
-                'word_type': word.word_type,
-                'example_swedish': word.example_swedish,
-                'example_english': word.example_english,
-                'level': progress_obj.level
-            })
+            return jsonify(build_word_response(word, progress_obj.level))
 
-        # If no ready cards found, get the first word that has NO progress yet (new word)
-        # Also exclude words that have been deleted (is_deleted=True)
-        new_word_query = db.session.query(Word)\
-            .outerjoin(UserWordProgress,
-                (UserWordProgress.word_id == Word.id) &
-                (UserWordProgress.user_id == user_id))\
-            .filter(UserWordProgress.id.is_(None))\
-            .filter(Word.id.notin_(
-                db.session.query(UserWordProgress.word_id).filter_by(user_id=user_id).filter(UserWordProgress.is_deleted == True)
-            ))
-
-        if exclude_ids:
-            new_word_query = new_word_query.filter(Word.id.notin_(exclude_ids))
-
-        new_word = new_word_query.order_by(Word.id).first()
-
+        # If no ready cards, get a new word
+        new_word = get_new_word(user_id, exclude_ids)
         if new_word:
-            # Return the word without creating progress yet
-            # Progress will be created when user answers (correct/incorrect)
-            return jsonify({
-                'word_id': new_word.id,
-                'word': new_word.word,
-                'translation': new_word.translation,
-                'details': new_word.details,
-                'word_type': new_word.word_type,
-                'example_swedish': new_word.example_swedish,
-                'example_english': new_word.example_english,
-                'level': None  # No progress yet
-            })
+            return jsonify(build_word_response(new_word, level=None))
 
         # No cards ready
         return jsonify({'error': 'No cards ready for review'}), 404
