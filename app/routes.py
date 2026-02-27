@@ -7,6 +7,25 @@ def register_routes(app, db):
     # Import models from main (to avoid circular import)
     from main import User, Word, UserWordProgress, INTERVALS, MAX_MASTERY_LEVEL
 
+    def parse_exclude_ids(exclude_word_id, exclude_word_ids_str):
+        """Parse exclude word IDs from request parameters.
+
+        Args:
+            exclude_word_id: Single exclude ID as integer or string
+            exclude_word_ids_str: Comma-separated list of exclude IDs
+
+        Returns:
+            List of word IDs to exclude
+        """
+        exclude_ids = []
+        if exclude_word_id and not isinstance(exclude_word_id, str):
+            exclude_ids = [exclude_word_id]
+        elif exclude_word_ids_str and ',' in exclude_word_ids_str:
+            exclude_ids = [int(x) for x in exclude_word_ids_str.split(',') if x.strip()]
+        elif exclude_word_id:
+            exclude_ids = [exclude_word_id]
+        return exclude_ids
+
 
     @app.route("/")
     def web():
@@ -107,14 +126,8 @@ def register_routes(app, db):
             .filter(UserWordProgress.next_review_at <= now)\
             .filter(UserWordProgress.is_deleted == False)
 
-        # Handle single exclude (integer) or multiple excludes (comma-separated string)
-        exclude_ids = []
-        if exclude_word_id and not isinstance(exclude_word_id, str):
-            exclude_ids = [exclude_word_id]
-        elif exclude_word_ids_str and ',' in exclude_word_ids_str:
-            exclude_ids = [int(x) for x in exclude_word_ids_str.split(',') if x.strip()]
-        elif exclude_word_id:
-            exclude_ids = [exclude_word_id]
+        # Parse exclude word IDs
+        exclude_ids = parse_exclude_ids(exclude_word_id, exclude_word_ids_str)
 
         # Exclude words if specified
         if exclude_ids:
