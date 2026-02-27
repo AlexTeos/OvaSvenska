@@ -16,7 +16,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+# Only ignore lib/ as part of virtual environments (when .python-version exists)
+# This allows project lib/ directories to be tracked
 lib64/
 parts/
 sdist/

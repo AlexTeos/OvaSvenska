@@ -5,7 +5,7 @@ from flask import request, jsonify, render_template, send_from_directory
 def register_routes(app, db):
     """Register all routes with the Flask app"""
     # Import models from main (to avoid circular import)
-    from main import User, Word, UserWordProgress, INTERVALS
+    from main import User, Word, UserWordProgress, INTERVALS, MAX_MASTERY_LEVEL
 
 
     @app.route("/")
@@ -202,7 +202,7 @@ def register_routes(app, db):
 
         # Update level based on correctness
         if correct:
-            progress.level = min(progress.level + 1, 4)  # max level is 4
+            progress.level = min(progress.level + 1, MAX_MASTERY_LEVEL)
         else:
             progress.level = 0  # reset to 0
 
@@ -329,8 +329,8 @@ def register_routes(app, db):
         # User's progress
         user_progress = db.session.query(UserWordProgress).filter_by(user_id=user_id).all()
 
-        # Count mastered words (level 4, not deleted)
-        mastered_count = sum(1 for p in user_progress if p.level == 4 and not p.is_deleted)
+        # Count mastered words (max level, not deleted)
+        mastered_count = sum(1 for p in user_progress if p.level == MAX_MASTERY_LEVEL and not p.is_deleted)
 
         # Count words ready for review (not deleted)
         now = datetime.now()
